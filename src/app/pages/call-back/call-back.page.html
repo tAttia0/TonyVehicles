@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <app-toolbar></app-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="row">
+
+    <ion-list class="offset-md-3 col-md-6">
+      <ion-list-header class="text-center" color="light" lines="full">
+        <ion-label class="fw-bolder fs-6" color="primary">{{weWillCallYouBack}}</ion-label>
+      </ion-list-header>
+      <ion-item>
+        <ion-input placeholder="ENTER YOUR NAME"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input #tel type="tel" placeholder="(xxx) xxx-xxxx" (ionBlur) = "onBlur(tel)"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label style="font-size: xx-small;">
+          {{callbackAgreement}}
+        </ion-label>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-button (click) = "onSubmitClick(tel.value)">
+          {{agreeSubmit}}
+        </ion-button>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>
