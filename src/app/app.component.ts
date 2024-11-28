@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { C_APP_NAME } from './shared/app-constats';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,8 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
-  constructor() {}
+  
+  constructor() {
+    document.title = C_APP_NAME
+  }
 }

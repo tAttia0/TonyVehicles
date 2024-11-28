@@ -12,5 +12,13 @@ export const C_TONY_NO =  "669-307-3877"
 export const C_CALL_BACK =  "CALL BACK"
 export const C_WE_WILL_CALL_YOU_BACK =  "WE WILL CALL YOU BACK"
 export const C_AGREE_SUBMIT =  "I agree, submit"
+export const C_ENTER_YOUR_NAME =  "YOUR NAME"
+export const C_PHONE_NUMBER =  "PHONE NUMBER"
+export const C_ENTER_YOUR_NAME_ERROR =  "PLEASE ENTER YOUR NAME"
+export const C_PHONE_NUMBER_ERROR_1 =  "PLEASE ENTER PHONE NUMBER"
+export const C_PHONE_NUMBER_ERROR_2 =  "PLEASE ENTER VALID PHONE NUMBER"
+
 export const C_CAR_YEAR =  "YEAR"
 export const C_CAR_MARK =  "MARK"
+
+

@@ -1,14 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonListHeader } from '@ionic/angular/standalone';
-import { C_AGREE_SUBMIT, C_CALLBACK_AGREEMENT, C_WE_WILL_CALL_YOU_BACK } from 'src/app/shared/app-constats';
+import { C_AGREE_SUBMIT, C_CALLBACK_AGREEMENT, C_ENTER_YOUR_NAME_ERROR, C_PHONE_NUMBER, C_PHONE_NUMBER_ERROR_1, C_PHONE_NUMBER_ERROR_2, C_WE_WILL_CALL_YOU_BACK, C_ENTER_YOUR_NAME as C_YOUR_NAME } from 'src/app/shared/app-constats';
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 
 //https://www.npmjs.com/package/libphonenumber-js
-import { isValidPhoneNumber,parsePhoneNumberFromString as parsePhoneNumber } from 'libphonenumber-js';
 import { Router } from '@angular/router';
+import { isValidPhoneNumber, parsePhoneNumberFromString as parsePhoneNumber } from 'libphonenumber-js';
 import { homeRouteName } from 'src/app/shared/app-router-name';
+import { callbackModel } from 'src/app/shared/db-models/callback-model';
+import { CallbackService } from 'src/app/shared/services/callback.service';
 
 
 
@@ -19,21 +21,44 @@ import { homeRouteName } from 'src/app/shared/app-router-name';
   standalone: true,
   imports: [IonButton, IonInput, IonLabel, IonListHeader, IonList, IonItem, IonContent, IonHeader, CommonModule, FormsModule, ToolbarComponent]
 })
-export class CallBackPage {  
+export class CallBackPage {
   callbackAgreement = C_CALLBACK_AGREEMENT
   weWillCallYouBack = C_WE_WILL_CALL_YOU_BACK
   agreeSubmit = C_AGREE_SUBMIT
+  YourName = C_YOUR_NAME
+  PhoneNumber = C_PHONE_NUMBER
 
-  router = inject(Router)
-  
-  onSubmitClick(phoneNo: any) {
-    console.log(isValidPhoneNumber(phoneNo, 'US'))
+  formError: string = ""
+  constructor(private service: CallbackService, private router: Router) {
+
+  }
+
+
+  onSubmitClick(i_name: any, i_phoneNo: any) {
+    this.formError = ""
+    if (!i_name) this.formError = C_ENTER_YOUR_NAME_ERROR
+
+    if (i_phoneNo) {
+      if (!isValidPhoneNumber(i_phoneNo, 'US'))
+        this.formError = this.formError + "<br/>" + C_PHONE_NUMBER_ERROR_2
+    }
+    else
+      this.formError = this.formError + "<br/>" + C_PHONE_NUMBER_ERROR_1
+
+
+    if (this.formError) return;
+    let callbackitem: callbackModel = { customerName: i_name, customerPhoneNumber: i_phoneNo }
+
+
+    this.service.addItem(callbackitem)
+
     this.router.navigate([homeRouteName])
 
   }
 
   onBlur(inputPhoneNo: IonInput) {
-    const phoneNumber = parsePhoneNumber(inputPhoneNo.value + "","US")?.formatNational()
-    inputPhoneNo.value = phoneNumber
+    const phoneNumber = parsePhoneNumber(inputPhoneNo.value + "", "US")
+    if (phoneNumber?.isValid())
+      inputPhoneNo.value = phoneNumber.formatNational()
   }
 }
