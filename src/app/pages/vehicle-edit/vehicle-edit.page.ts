@@ -6,17 +6,17 @@ import { C_SAVE, C_UPLOAD_PHOTOS, E_CAR_TABS } from 'src/app/shared/app-constats
 import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { ImageSliderComponent } from "../../components/image-slider/image-slider.component";
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
-import { CarFiledsComponent } from './components/car-fileds/car-fileds.component';
+import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-fileds.component';
 
 @Component({
-  selector: 'app-car-edit',
-  templateUrl: './car-edit.page.html',
-  styleUrls: ['./car-edit.page.scss'],
+  selector: 'app-vehicle-edit',
+  templateUrl: './vehicle-edit.page.html',
+  styleUrls: ['./vehicle-edit.page.scss'],
   standalone: true,
   imports: [IonButton, IonIcon, IonLabel, IonSegmentButton, IonSegment, IonContent,
-    IonHeader, CommonModule, ToolbarComponent, CarFiledsComponent, ImageSliderComponent]
+    IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent]
 })
-export class CarEditPage implements OnInit {
+export class VehicleEditPage implements OnInit {
 
   CarTabs = E_CAR_TABS
   UploadPhotos = C_UPLOAD_PHOTOS

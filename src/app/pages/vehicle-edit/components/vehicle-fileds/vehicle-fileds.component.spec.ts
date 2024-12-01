@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { CarFiledsComponent } from './car-fileds.component';
+import { VehicleFiledsComponent } from './vehicle-fileds.component';
 
-describe('CarFiledsComponent', () => {
-  let component: CarFiledsComponent;
-  let fixture: ComponentFixture<CarFiledsComponent>;
+describe('VehicleFiledsComponent', () => {
+  let component: VehicleFiledsComponent;
+  let fixture: ComponentFixture<VehicleFiledsComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ CarFiledsComponent ],
+      declarations: [ VehicleFiledsComponent ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CarFiledsComponent);
+    fixture = TestBed.createComponent(VehicleFiledsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

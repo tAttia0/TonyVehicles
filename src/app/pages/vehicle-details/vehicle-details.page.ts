@@ -6,13 +6,13 @@ import { ImageSliderComponent } from "../../components/image-slider/image-slider
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 
 @Component({
-  selector: 'app-car-details',
-  templateUrl: './car-details.page.html',
-  styleUrls: ['./car-details.page.scss'],
+  selector: 'app-vehicle-details',
+  templateUrl: './vehicle-details.page.html',
+  styleUrls: ['./vehicle-details.page.scss'],
   standalone: true,
   imports: [IonContent, IonHeader, CommonModule, FormsModule, ToolbarComponent, ImageSliderComponent]
 })
-export class CarDetailsPage implements OnInit {
+export class VehicleDetailsPage implements OnInit {
 
   constructor() { }
 

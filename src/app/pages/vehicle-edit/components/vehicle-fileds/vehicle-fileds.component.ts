@@ -4,15 +4,15 @@ import { IonInput, IonItem } from '@ionic/angular/standalone';
 import { VehicleFields, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 
 @Component({
-  selector: 'app-car-fileds',
+  selector: 'app-vehicle-fileds',
   standalone: true,
-  templateUrl: './car-fileds.component.html',
-  styleUrls: ['./car-fileds.component.scss'],
+  templateUrl: './vehicle-fileds.component.html',
+  styleUrls: ['./vehicle-fileds.component.scss'],
   imports: [
     IonInput, IonItem, FormsModule
   ]
 })
-export class CarFiledsComponent {
+export class VehicleFiledsComponent {
   vehicleFields = VehicleFields
   vehicle: VehicleModel = {} as VehicleModel
 

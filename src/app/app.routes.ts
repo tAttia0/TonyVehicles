@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { blankRouteName, callbackRouteName, cardetailsRouteName, carEditRouteName, detailRouteName, homeRouteName } from './shared/app-router-name';
+import { blankRouteName, callbackRouteName, cardetailsRouteName as vehicleDetailsRouteName, carEditRouteName as vehicleEditRouteName, detailRouteName, homeRouteName } from './shared/app-router-name';
 
 export const routes: Routes = [
   {
@@ -13,18 +13,18 @@ export const routes: Routes = [
   },
   {
     path: detailRouteName,
-    loadComponent: () => import('./pages/car-details/car-details.page').then((m) => m.CarDetailsPage),
+    loadComponent: () => import('./pages/vehicle-details/vehicle-details.page').then((m) => m.VehicleDetailsPage),
   },
   {
-    path: cardetailsRouteName,
-    loadComponent: () => import('./pages/car-details/car-details.page').then( m => m.CarDetailsPage)
+    path: vehicleDetailsRouteName,
+    loadComponent: () => import('./pages/vehicle-details/vehicle-details.page').then( m => m.VehicleDetailsPage)
   },
   {
     path: callbackRouteName,
     loadComponent: () => import('./pages/call-back/call-back.page').then( m => m.CallBackPage)
   },   {
-    path: carEditRouteName,
-    loadComponent: () => import('./pages/car-edit/car-edit.page').then( m => m.CarEditPage)
+    path: vehicleEditRouteName,
+    loadComponent: () => import('./pages/vehicle-edit/vehicle-edit.page').then( m => m.VehicleEditPage)
   }
  
 ];
