@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { blankRouteName, callbackRouteName, cardetailsRouteName, detailRouteName, homeRouteName } from './shared/app-router-name';
+import { blankRouteName, callbackRouteName, cardetailsRouteName, carEditRouteName, detailRouteName, homeRouteName } from './shared/app-router-name';
 
 export const routes: Routes = [
   {
@@ -22,5 +22,9 @@ export const routes: Routes = [
   {
     path: callbackRouteName,
     loadComponent: () => import('./pages/call-back/call-back.page').then( m => m.CallBackPage)
-  }  
+  },   {
+    path: carEditRouteName,
+    loadComponent: () => import('./pages/car-edit/car-edit.page').then( m => m.CarEditPage)
+  }
+ 
 ];

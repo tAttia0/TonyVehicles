@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
-import { callbackModel } from '../db-models/callback-model';
-import { N_callbackTable } from '../db-models/table-name';
+import { CallbackModel, N_callbackTable } from '../db-models/callback-model';
 import { BaseService } from './base.service';
 @Injectable({
   providedIn: 'root',
 })
-export class CallbackService extends BaseService<callbackModel> {
+export class CallbackService extends BaseService<CallbackModel> {
   override dbPath = N_callbackTable
-  override tableRef = this.db.list<callbackModel>(this.dbPath)
+  override tableRef = this.db.list<CallbackModel>(this.dbPath)
 
 }

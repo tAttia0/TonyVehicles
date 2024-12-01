@@ -9,7 +9,7 @@ import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { Router } from '@angular/router';
 import { isValidPhoneNumber, parsePhoneNumberFromString as parsePhoneNumber } from 'libphonenumber-js';
 import { homeRouteName } from 'src/app/shared/app-router-name';
-import { callbackModel } from 'src/app/shared/db-models/callback-model';
+import { CallbackModel } from 'src/app/shared/db-models/callback-model';
 import { CallbackService } from 'src/app/shared/services/callback.service';
 
 
@@ -47,7 +47,7 @@ export class CallBackPage {
 
 
     if (this.formError) return;
-    let callbackitem: callbackModel = { customerName: i_name, customerPhoneNumber: i_phoneNo }
+    let callbackitem: CallbackModel = { customerName: i_name, customerPhoneNumber: i_phoneNo }
 
 
     this.service.addItem(callbackitem)

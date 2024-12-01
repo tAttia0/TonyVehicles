@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CardItemComponent } from "../card-item/card-item.component";
+import { VehicleService } from 'src/app/shared/services/vehicle.service';
+import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 
 @Component({
   selector: 'app-card-list',
@@ -10,8 +12,15 @@ import { CardItemComponent } from "../card-item/card-item.component";
 })
 export class CardListComponent implements OnInit {
   items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-  constructor() { }
+  VehicleList: VehicleModel[] = []
 
-  ngOnInit() { }
+  constructor(private service: VehicleService) { }
+
+  ngOnInit() {
+    this.service.getAll().snapshotChanges().subscribe(rows => {
+      console.log(rows)
+    })
+    this.VehicleList
+  }
 
 }
