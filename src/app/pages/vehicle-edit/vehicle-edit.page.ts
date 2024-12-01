@@ -7,6 +7,7 @@ import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { ImageSliderComponent } from "../../components/image-slider/image-slider.component";
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-fileds.component';
+import { VehicleService } from 'src/app/shared/services/vehicle.service';
 
 @Component({
   selector: 'app-vehicle-edit',
@@ -24,7 +25,7 @@ export class VehicleEditPage implements OnInit {
 
   vehicle: VehicleModel = {} as VehicleModel
 
-  constructor(private fireStorage: AngularFireStorage,) { }
+  constructor(private fireStorage: AngularFireStorage,private service: VehicleService) { }
 
   onUploadClick() {
 
@@ -33,8 +34,9 @@ export class VehicleEditPage implements OnInit {
   ngOnInit() {
   }
 
-  onClick() {
-    console.log(this.vehicle);
+  async onSaveClick() {
+    let a = await this.service.addItem(this.vehicle)
+    console.log(a.key);
   }
 
   async onFileChange(arg0: any) {
