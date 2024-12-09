@@ -1,6 +1,6 @@
 export const ERR_ENTER_YOUR_NAME = "PLEASE ENTER YOUR NAME"
 export const ERR_PHONE_NUMBER_1 = "PLEASE ENTER PHONE NUMBER"
-export const ER_PHONE_NUMBER_2 = "PLEASE ENTER VALID PHONE NUMBER"
+export const ERR_PHONE_NUMBER_2 = "PLEASE ENTER VALID PHONE NUMBER"
 
 export const ERR_UPLOAD_EXTERIOR = "Please upload Exterior Image(s)."
 export const ERR_UPLOAD_INTERIOR = "Please upload Interior Image(s)."

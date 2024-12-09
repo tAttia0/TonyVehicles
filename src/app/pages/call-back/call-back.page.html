@@ -11,17 +11,16 @@
       </ion-list-header>
 
       <ion-item>
-        <ion-input #i_name type="text" [placeholder]="YourName"></ion-input>
+        <ion-input type="text" [placeholder]="YourName" [(ngModel)]="callbackitem.customerName"></ion-input>
       </ion-item>
 
       <ion-item>
-        <ion-input #i_tel type="tel" [placeholder]="PhoneNumber" (ionBlur)="onBlur(i_tel)"></ion-input>
+        <ion-input #i_tel type="tel" [placeholder]="PhoneNumber" (ionBlur)="onBlur(i_tel)"
+          [(ngModel)]="callbackitem.customerPhoneNumber"></ion-input>
       </ion-item>
 
       <ion-item>
-        @if(formError) {
-          <ion-label class="font-small" color="danger" [innerHTML]="formError"></ion-label>
-        }
+        <ion-input type="text" [placeholder]="c_note" [(ngModel)]="callbackitem.note"></ion-input>
       </ion-item>
 
       <ion-item>
@@ -31,7 +30,7 @@
       </ion-item>
 
       <ion-item lines="none">
-        <ion-button (click)="onSubmitClick(i_name.value , i_tel.value)">
+        <ion-button (click)="onSubmitClick()">
           {{agreeSubmit}}
         </ion-button>
       </ion-item>

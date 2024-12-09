@@ -13,6 +13,7 @@ export const C_CALL_BACK = "CALL BACK"
 export const C_WE_WILL_CALL_YOU_BACK = "WE WILL CALL YOU BACK"
 export const C_AGREE_SUBMIT = "I agree, submit"
 export const C_ENTER_YOUR_NAME = "YOUR NAME"
+export const C_NOTE = "NOTE"
 export const C_PHONE_NUMBER = "PHONE NUMBER"
 
 export const C_CAR_YEAR = "YEAR"
