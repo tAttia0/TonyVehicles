@@ -1,62 +1,109 @@
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-5 border rounded m-2 p-2">
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
   <ion-item class="col">
     <ion-input [label]="vehicleFields.StockNo" labelPlacement="stacked" [(ngModel)]="vehicle.StockNo"
-      (ionInput)="onChange()"></ion-input>
+    (ionInput)="onChange()">
+  </ion-input>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.Status" labelPlacement="stacked" [(ngModel)]="vehicle.Status"
+    <ion-input [label]="vehicleFields.VIN" labelPlacement="stacked" [(ngModel)]="vehicle.VIN"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.Make" labelPlacement="stacked" [(ngModel)]="vehicle.Make"
-      (ionInput)="onChange()"></ion-input>
+    <ion-select [label]="vehicleFields.Status" label-placement="stacked" [(ngModel)]="vehicle.Status"
+      (ionChange)="onChange()">
+      @for (item of VehicleStatus; track $index) {
+      <ion-select-option [value]="item.Description">{{item.Description}}</ion-select-option>
+      }
+    </ion-select>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.Model" labelPlacement="stacked" [(ngModel)]="vehicle.Model"
-      (ionInput)="onChange()"></ion-input>
+    <ion-select [label]="vehicleFields.Brand" label-placement="stacked" [(ngModel)]="vehicle.Brand"
+      (ionChange)="onChange($event)">
+      @for (item of Vehiclebrands; track $index) {
+      <ion-select-option [value]="item.brand">{{item.brand}}</ion-select-option>
+      }
+    </ion-select>
   </ion-item>
+
+  <ion-item class="col">
+    <ion-select [label]="vehicleFields.Model" label-placement="stacked" [(ngModel)]="vehicle.Model"
+      (ionChange)="onChange()">
+      @for (item of VehicleModels; track $index) {
+      <ion-select-option [value]="item">{{item}}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
   <ion-item class="col">
     <ion-input [label]="vehicleFields.Trim" labelPlacement="stacked" [(ngModel)]="vehicle.Trim"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
+
   <ion-item class="col">
     <ion-input [label]="vehicleFields.Engine" labelPlacement="stacked" [(ngModel)]="vehicle.Engine"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.Transmission" labelPlacement="stacked" [(ngModel)]="vehicle.Transmission"
-      (ionInput)="onChange()"></ion-input>
+    <ion-select [label]="vehicleFields.Transmission" label-placement="stacked" [(ngModel)]="vehicle.Transmission"
+      (ionChange)="onChange()">
+      @for (item of VehicleTransmission; track $index) {
+      <ion-select-option [value]="item.Description">{{item.Description}}</ion-select-option>
+      }
+    </ion-select>
   </ion-item>
+
   <ion-item class="col">
     <ion-input [label]="vehicleFields.ExteriorColor" labelPlacement="stacked" [(ngModel)]="vehicle.ExteriorColor"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.Year" labelPlacement="stacked" [(ngModel)]="vehicle.Year"
+    <ion-input inputmode="numeric" [label]="vehicleFields.Year" labelPlacement="stacked" [(ngModel)]="vehicle.Year"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
+
   <ion-item class="col">
     <ion-input [label]="vehicleFields.Mileage" labelPlacement="stacked" [(ngModel)]="vehicle.Mileage"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.Doors" labelPlacement="stacked" [(ngModel)]="vehicle.Doors"
-      (ionInput)="onChange()"></ion-input>
+    <ion-select [label]="vehicleFields.Doors" label-placement="stacked" [(ngModel)]="vehicle.Doors"
+    (ionChange)="onChange()">
+    @for (item of VehicleDoors; track $index) {
+    <ion-select-option [value]="item.Description">{{item.Description}}</ion-select-option>
+    }
+  </ion-select>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.Drivetrain" labelPlacement="stacked" [(ngModel)]="vehicle.Drivetrain"
-      (ionInput)="onChange()"></ion-input>
+    <ion-select [label]="vehicleFields.Drivetrain" label-placement="stacked" [(ngModel)]="vehicle.Drivetrain"
+      (ionChange)="onChange()">
+      @for (item of VehicleDrivet; track $index) {
+      <ion-select-option [value]="item.Description">{{item.Description}}</ion-select-option>
+      }
+    </ion-select>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.VIN" labelPlacement="stacked" [value]="vehicle.VIN"
-      (ionInput)="onChange()"></ion-input>
+    <ion-select [label]="vehicleFields.State" label-placement="stacked" [(ngModel)]="vehicle.State"
+      (ionChange)="onChange($event)">
+      @for (item of StateList; track $index) {
+      <ion-select-option [value]="item.State">{{item.State}}</ion-select-option>
+      }
+    </ion-select>
   </ion-item>
+
   <ion-item class="col">
-    <ion-input [label]="vehicleFields.City" labelPlacement="stacked" [value]="vehicle.City"
-      (ionInput)="onChange()"></ion-input>
-  </ion-item>
-  <ion-item class="col">
-    <ion-input [label]="vehicleFields.State" labelPlacement="stacked" [value]="vehicle.State"
-      (ionInput)="onChange()"></ion-input>
+    <ion-select [label]="vehicleFields.City" label-placement="stacked" [(ngModel)]="vehicle.City"
+      (ionChange)="onChange()">
+      @for (item of CityList; track $index) {
+      <ion-select-option [value]="item">{{item}}</ion-select-option>
+      }
+    </ion-select>
   </ion-item>
 </div>

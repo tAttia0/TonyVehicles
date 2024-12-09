@@ -18,7 +18,7 @@ export class CardListComponent implements OnInit {
 
   ngOnInit() {
     this.service.getAll().snapshotChanges().subscribe(rows => {
-      console.log(rows)
+      // console.log(rows)
     })
     this.VehicleList
   }

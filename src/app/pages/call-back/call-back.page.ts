@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonList, IonListHeader } from '@ionic/angular/standalone';
-import { C_AGREE_SUBMIT, C_CALLBACK_AGREEMENT, C_ENTER_YOUR_NAME_ERROR, C_PHONE_NUMBER, C_PHONE_NUMBER_ERROR_1, C_PHONE_NUMBER_ERROR_2, C_WE_WILL_CALL_YOU_BACK, C_ENTER_YOUR_NAME as C_YOUR_NAME } from 'src/app/shared/app-constats';
+import { C_AGREE_SUBMIT, C_CALLBACK_AGREEMENT, C_PHONE_NUMBER, C_WE_WILL_CALL_YOU_BACK, C_ENTER_YOUR_NAME as C_YOUR_NAME } from 'src/app/shared/app-constats';
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 
 //https://www.npmjs.com/package/libphonenumber-js
@@ -11,6 +11,7 @@ import { isValidPhoneNumber, parsePhoneNumberFromString as parsePhoneNumber } fr
 import { homeRouteName } from 'src/app/shared/app-router-name';
 import { CallbackModel } from 'src/app/shared/db-models/callback-model';
 import { CallbackService } from 'src/app/shared/services/callback.service';
+import { ERR_ENTER_YOUR_NAME, ERR_PHONE_NUMBER_1, ER_PHONE_NUMBER_2 } from 'src/app/shared/app-message';
 
 
 
@@ -36,14 +37,14 @@ export class CallBackPage {
 
   onSubmitClick(i_name: any, i_phoneNo: any) {
     this.formError = ""
-    if (!i_name) this.formError = C_ENTER_YOUR_NAME_ERROR
+    if (!i_name) this.formError = ERR_ENTER_YOUR_NAME
 
     if (i_phoneNo) {
       if (!isValidPhoneNumber(i_phoneNo, 'US'))
-        this.formError = this.formError + "<br/>" + C_PHONE_NUMBER_ERROR_2
+        this.formError = this.formError + "<br/>" + ER_PHONE_NUMBER_2
     }
     else
-      this.formError = this.formError + "<br/>" + C_PHONE_NUMBER_ERROR_1
+      this.formError = this.formError + "<br/>" + ERR_PHONE_NUMBER_1
 
 
     if (this.formError) return;

@@ -4,37 +4,47 @@
 
 <ion-content>
 
-  <ion-segment #selectedSegment value="{{CarTabs.SPECS}}">
-    <ion-segment-button value="{{CarTabs.SPECS}}">
-      <ion-label>{{CarTabs.SPECS}}</ion-label>
-    </ion-segment-button>
-    <ion-segment-button value="{{CarTabs.EXTERIOR}}">
-      <ion-label>{{CarTabs.EXTERIOR}}</ion-label>
-    </ion-segment-button>
-    <ion-segment-button value="{{CarTabs.INTERIOR}}">
-      <ion-label>{{CarTabs.INTERIOR}}</ion-label>
-    </ion-segment-button>
-  </ion-segment>
+  <div class="container mx-width">
 
-  <div [hidden]="selectedSegment.value != CarTabs.SPECS">
-    <app-vehicle-fileds [(value)]="vehicle"></app-vehicle-fileds>
-  </div>
+    <ion-segment #selectedSegment value="{{CarTabs.SPECS}}">
+      <ion-segment-button value="{{CarTabs.SPECS}}">
+        <ion-label>{{CarTabs.SPECS}}</ion-label>
+      </ion-segment-button>
 
-  <div class="container border rounded m-2 p-2"
-    [hidden]="!(selectedSegment.value == CarTabs.EXTERIOR || selectedSegment.value == CarTabs.INTERIOR)">
-    <div>
-      <app-image-slider></app-image-slider>
+      <ion-segment-button value="{{CarTabs.EXTERIOR}}">
+        <ion-label>{{CarTabs.EXTERIOR}}</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="{{CarTabs.INTERIOR}}">
+        <ion-label>{{CarTabs.INTERIOR}}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+
+
+    <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs.SPECS">
+      <app-vehicle-fileds [(value)]="vehicle"></app-vehicle-fileds>
     </div>
-    <div class="text-center">
-      <input #fileInput hidden type="file" accept="image/jpeg" multiple (change)="onFileChange($event)" />
-      <ion-button color="medium" fill="outline" shape="round" size="large" (click)="fileInput.click()">
-        <ion-icon slot="start" src="assets/cloud-upload-outline.svg"></ion-icon>
-        {{UploadPhotos}}
-      </ion-button>
-    </div>
-  </div>
 
-  <div class="text-end p-3">
-    <ion-button (click) = "onSaveClick()">{{Save}}</ion-button>
+    <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs.EXTERIOR">
+
+      <app-image-slider [imageFiles]="ExteriorImages"></app-image-slider>
+
+      <app-upload-image (valueChange)="ExteriorImages= $event"></app-upload-image>
+    </div>
+
+    <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs.INTERIOR">
+
+      <app-image-slider [imageFiles]="InteriorImages"></app-image-slider>
+
+      <app-upload-image (valueChange)="InteriorImages= $event"></app-upload-image>
+    </div>
+
+
+
+    <div class="text-end p-3">
+      <ion-button (click)="onSaveClick()">{{Save}}</ion-button>
+    </div>
+
   </div>
 </ion-content>

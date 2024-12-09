@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonButtons, IonLabel, IonProgressBar, IonTitle, IonToolbar } from '@ionic/angular/standalone';
 import { C_APP_NAME, C_CALL_BACK, C_TONY_NAME, C_TONY_NO } from 'src/app/shared/app-constats';
-import { callbackRouteName, carEditRouteName } from 'src/app/shared/app-router-name';
+import { callbackRouteName, vehicleEditRouteName } from 'src/app/shared/app-router-name';
 
 @Component({
   selector: 'app-toolbar',
@@ -21,7 +21,7 @@ export class ToolbarComponent implements OnInit {
 
 
   carEditClick() {
-    this.router.navigate([carEditRouteName]);
+    this.router.navigate([vehicleEditRouteName]);
   }
   AppName = C_APP_NAME
   TonyNo = C_TONY_NO

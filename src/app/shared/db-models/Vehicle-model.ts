@@ -1,12 +1,10 @@
-import { CarStatusModel } from "src/assets/data/car-status"
-
 export const N_VehicleTable = "/Vehicle"
 
 export interface VehicleModel {
     id?: string,
     StockNo: string,
-    Status: CarStatusModel,
-    Make: string,
+    Status: string,
+    Brand: string,
     Model: string,
     Trim: string,
     Engine: string,
@@ -19,14 +17,14 @@ export interface VehicleModel {
     VIN: string,
     City: string,
     State: string,
-    ImageURL: string[]
+    ExteriorImages: string[],
+    InteriorImages: string[]
 }
 
-export enum VehicleFields {
-    id = "id",
+export enum E_VEHICLE_FIELDS {
     StockNo = "STOCK NO",
     Status = "STATUS",
-    Make = "MAKE",
+    Brand = "BRAND",
     Model = "MODEL",
     Trim = "TRIM",
     Engine = "ENGINE",

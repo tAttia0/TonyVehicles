@@ -1,0 +1,11 @@
+export const ERR_ENTER_YOUR_NAME = "PLEASE ENTER YOUR NAME"
+export const ERR_PHONE_NUMBER_1 = "PLEASE ENTER PHONE NUMBER"
+export const ER_PHONE_NUMBER_2 = "PLEASE ENTER VALID PHONE NUMBER"
+
+export const ERR_UPLOAD_EXTERIOR = "Please upload Exterior Image(s)."
+export const ERR_UPLOAD_INTERIOR = "Please upload Interior Image(s)."
+export const ERR_INVALID_FIELDS = "The following fields are invalid or missing:"
+export const ERR_INVALID_YEAR = "Year must be between 1970 and " + new Date().getFullYear() +"."
+export const ERR_INVALID_VIN = "the VIN number is invalid."
+export const MSG_VEHICLE_ADDED = "vehicle added successfully."
+export const ERR_VEHICLE_ERROR_OCCURRED = "Error occurred while adding the vehicle."

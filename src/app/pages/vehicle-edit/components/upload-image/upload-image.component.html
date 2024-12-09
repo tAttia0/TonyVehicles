@@ -1,0 +1,7 @@
+<div class="text-center">
+  <input #fileInput hidden type="file" accept="image/jpeg" multiple (change)="onFileChange($event)" />
+  <ion-button color="medium" fill="outline" shape="round" size="large" (click)="fileInput.click()">
+    <ion-icon slot="start" src="assets/cloud-upload-outline.svg"></ion-icon>
+    {{UploadPhotos}}
+  </ion-button>
+</div>

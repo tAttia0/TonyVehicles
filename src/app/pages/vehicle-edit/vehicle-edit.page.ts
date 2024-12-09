@@ -1,54 +1,120 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { AngularFireStorage } from '@angular/fire/compat/storage';
-import { IonButton, IonContent, IonHeader, IonIcon, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
-import { C_SAVE, C_UPLOAD_PHOTOS, E_CAR_TABS } from 'src/app/shared/app-constats';
-import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { Component } from '@angular/core';
+import { IonButton, IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
+import { ToastrService } from 'ngx-toastr';
+import { C_ALERT_CONFIG, C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
+import { C_SAVE, E_CAR_TABS } from 'src/app/shared/app-constats';
+import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_ERROR_OCCURRED, MSG_VEHICLE_ADDED } from 'src/app/shared/app-message';
+import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { FileService } from 'src/app/shared/services/file-service';
+import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { ImageSliderComponent } from "../../components/image-slider/image-slider.component";
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
+import { UploadImageComponent } from "./components/upload-image/upload-image.component";
 import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-fileds.component';
-import { VehicleService } from 'src/app/shared/services/vehicle.service';
+import { VinValidator } from 'src/app/shared/vin-validator';
 
 @Component({
   selector: 'app-vehicle-edit',
   templateUrl: './vehicle-edit.page.html',
   styleUrls: ['./vehicle-edit.page.scss'],
   standalone: true,
-  imports: [IonButton, IonIcon, IonLabel, IonSegmentButton, IonSegment, IonContent,
-    IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent]
+  imports: [IonButton, IonLabel, IonSegmentButton, IonSegment, IonContent,
+    IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent, UploadImageComponent]
 })
-export class VehicleEditPage implements OnInit {
+export class VehicleEditPage {
 
   CarTabs = E_CAR_TABS
-  UploadPhotos = C_UPLOAD_PHOTOS
   Save = C_SAVE
+  ExteriorImages: File[] = []
+  InteriorImages: File[] = []
 
   vehicle: VehicleModel = {} as VehicleModel
 
-  constructor(private fireStorage: AngularFireStorage,private service: VehicleService) { }
+  constructor(private storageService: FileService, private service: VehicleService, private alertService: ToastrService) { }
 
-  onUploadClick() {
+  validFields(): boolean {
+    if (!this.ExteriorImages || this.ExteriorImages.length == 0) {
+      this.alertService.error(ERR_UPLOAD_EXTERIOR, "", C_ALERT_CONFIG)
+      return false;
+    }
 
-  }
+    if (!this.InteriorImages || this.InteriorImages.length == 0) {
+      this.alertService.error(ERR_UPLOAD_INTERIOR, "", C_ALERT_CONFIG)
+      return false;
+    }
 
-  ngOnInit() {
+    const invalidFields: string[] = [];
+
+    Object.keys(E_VEHICLE_FIELDS).forEach((element) => {
+      const value = this.vehicle[element as keyof VehicleModel];
+      if (value === undefined || value === null || value.toString().trim() === "") {
+        invalidFields.push(element);
+      }
+    });
+
+    if (invalidFields.length > 0) {
+      this.alertService.error(`${ERR_INVALID_FIELDS} ${invalidFields.join(", ")}`, "", C_ALERT_CONFIG);
+      return false;
+    }
+
+    const currentYear = new Date().getFullYear();
+    if (this.vehicle.Year && (this.vehicle.Year < 1970 || this.vehicle.Year > currentYear)) {
+      this.alertService.error(ERR_INVALID_YEAR, "", C_ALERT_CONFIG)
+      return false;
+    }
+
+    if(!VinValidator.isValid(this.vehicle.VIN)){
+      this.alertService.error(ERR_INVALID_VIN, "", C_ALERT_CONFIG)
+      return false;
+    };
+    return true;
   }
 
   async onSaveClick() {
-    let a = await this.service.addItem(this.vehicle)
-    console.log(a.key);
+    if (!this.validFields()) return;
+    let exteriorDownloadURLs: string[] = []
+    let interiorDownloadURLs: string[] = []
+    try {
+      // Upload files and get download URLs
+      this.vehicle.id = Date.now().toString()
+      const StoragePath = C_VEHICLE_STORAGE_PATH + this.vehicle.id + "/"
+      exteriorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_EXTERIOR_STORAGE_PATH, this.ExteriorImages);
+      interiorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages);
+
+      // Add record with the array of image URLs
+      await this.service.addItem({
+        ...this.vehicle,
+        ExteriorImages: exteriorDownloadURLs,
+        InteriorImages: interiorDownloadURLs,
+      });
+      this.alertService.success(MSG_VEHICLE_ADDED, "", C_ALERT_CONFIG)
+
+    } catch (error) {
+      this.alertService.error(ERR_VEHICLE_ERROR_OCCURRED, "", C_ALERT_CONFIG)
+      console.error('Error occurred:', error);
+
+      // Rollback: Delete all uploaded files if something goes wrong
+      await this.storageService.deleteFiles(exteriorDownloadURLs);
+      await this.storageService.deleteFiles(interiorDownloadURLs);
+    }
   }
 
-  async onFileChange(arg0: any) {
-    console.log("test")
-    return
-    const f: File = arg0.target.files[0]
-    const path = "/images/" + f.name
+  // let item = await this.service.addItem(this.vehicle)
+  // if (item.key) {
 
-
-    const uploaddate = await this.fireStorage.upload(path, f)
-    const url = await uploaddate.ref.getDownloadURL()
-    console.log(url)
-  }
+  // }
 
 }
+
+//   async onFileChange(arg0: any) {
+//   console.log("test")
+//   return
+//   const f: File = arg0.target.files[0]
+//   const path = "/images/" + f.name
+
+
+//   const uploaddate = await this.fireStorage.upload(path, f)
+//   const url = await uploaddate.ref.getDownloadURL()
+//   console.log(url)
+// }

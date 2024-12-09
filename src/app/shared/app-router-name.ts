@@ -1,6 +1,6 @@
 export const homeRouteName = "home"
 export const detailRouteName = "detail"
-export const cardetailsRouteName = "cardetails"
+export const vehicleDetailsRouteName = "vehicledetails"
 export const callbackRouteName = "callback"
-export const carEditRouteName = "caredit"
+export const vehicleEditRouteName = "vehicleedit"
 export const blankRouteName = ""

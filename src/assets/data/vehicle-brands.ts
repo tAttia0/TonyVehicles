@@ -1,10 +1,10 @@
-export interface CarBrandModel {
+export interface VehicleBrandModel {
     brand: string,
     models:string[]
 }
 
 
-export const CarBrands: CarBrandModel[] =  [
+export const D_VEHICLE_BRANDS: VehicleBrandModel[] =  [
     {
         brand: "Seat",
         models: [

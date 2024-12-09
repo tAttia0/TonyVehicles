@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { blankRouteName, callbackRouteName, cardetailsRouteName as vehicleDetailsRouteName, carEditRouteName as vehicleEditRouteName, detailRouteName, homeRouteName } from './shared/app-router-name';
+import { blankRouteName, callbackRouteName, vehicleDetailsRouteName as vehicleDetailsRouteName, vehicleEditRouteName as vehicleEditRouteName, detailRouteName, homeRouteName } from './shared/app-router-name';
 
 export const routes: Routes = [
   {

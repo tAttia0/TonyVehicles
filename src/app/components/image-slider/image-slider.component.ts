@@ -1,63 +1,33 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { detailRouteName } from 'src/app/shared/app-router-name';
+import { Component, Input } from '@angular/core';
+
 @Component({
   selector: 'app-image-slider',
   standalone: true,
   templateUrl: './image-slider.component.html',
   styleUrls: ['./image-slider.component.scss'],
   imports: [
+
   ]
 })
-export class ImageSliderComponent implements OnInit {
 
-  router = inject(Router)
-  
-  onCLick() {
-    this.router.navigate([detailRouteName])
+
+export class ImageSliderComponent {
+
+  private _imageFiles: File[] = [];
+  public imageUrls: string[] = []; // Array to store generated image URLs
+
+  @Input({ required: true })
+  public get imageFiles(): File[] {
+    return this._imageFiles;
   }
 
+  public set imageFiles(value: File[]) {
+    this._imageFiles = value;
+    this.generateImageUrls();
+  }
 
-  imageObject: Array<object> = [
-    {
-      image: 'assets/democars/BMW/1.jpeg',
-      thumbImage: 'assets/democars/BMW/1.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/2.jpeg',
-      thumbImage: 'assets/democars/BMW/2.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/3.jpeg',
-      thumbImage: 'assets/democars/BMW/3.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/4.jpeg',
-      thumbImage: 'assets/democars/BMW/4.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/5.jpeg',
-      thumbImage: 'assets/democars/BMW/5.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/6.jpeg',
-      thumbImage: 'assets/democars/BMW/6.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/7.jpeg',
-      thumbImage: 'assets/democars/BMW/7.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/8.jpeg',
-      thumbImage: 'assets/democars/BMW/8.jpeg',
-    },
-    {
-      image: 'assets/democars/BMW/9.jpeg',
-      thumbImage: 'assets/democars/BMW/9.jpeg',
-    },
-
-  ];
-
-  ngOnInit() { }
-
+  // Generate image URLs from the File[] array
+  private generateImageUrls(): void {
+    this.imageUrls = this._imageFiles.map(file => URL.createObjectURL(file));
+  }
 }
