@@ -18,7 +18,8 @@ export interface VehicleModel {
     City: string,
     State: string,
     ExteriorImages: string[],
-    InteriorImages: string[]
+    InteriorImages: string[],
+    timeStamp: string
 }
 
 export enum E_VEHICLE_FIELDS {

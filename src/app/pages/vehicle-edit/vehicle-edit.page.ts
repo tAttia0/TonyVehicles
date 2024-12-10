@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, formatDate } from '@angular/common';
 import { Component } from '@angular/core';
 import { IonButton, IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
 import { ToastrService } from 'ngx-toastr';
@@ -8,11 +8,11 @@ import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR, ERR_UPLOAD_EXTER
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { FileService } from 'src/app/shared/services/file-service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
+import { VinValidator } from 'src/app/shared/vin-validator';
 import { ImageSliderComponent } from "../../components/image-slider/image-slider.component";
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { UploadImageComponent } from "./components/upload-image/upload-image.component";
 import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-fileds.component';
-import { VinValidator } from 'src/app/shared/vin-validator';
 
 @Component({
   selector: 'app-vehicle-edit',
@@ -64,7 +64,7 @@ export class VehicleEditPage {
       return false;
     }
 
-    if(!VinValidator.isValid(this.vehicle.VIN)){
+    if (!VinValidator.isValid(this.vehicle.VIN)) {
       this.alertService.error(ERR_INVALID_VIN, "", C_ALERT_CONFIG)
       return false;
     };
@@ -72,6 +72,7 @@ export class VehicleEditPage {
   }
 
   async onSaveClick() {
+
     if (!this.validFields()) return;
     let exteriorDownloadURLs: string[] = []
     let interiorDownloadURLs: string[] = []
@@ -81,7 +82,7 @@ export class VehicleEditPage {
       const StoragePath = C_VEHICLE_STORAGE_PATH + this.vehicle.id + "/"
       exteriorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_EXTERIOR_STORAGE_PATH, this.ExteriorImages);
       interiorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages);
-
+      this.vehicle.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
       // Add record with the array of image URLs
       await this.service.addItem({
         ...this.vehicle,
