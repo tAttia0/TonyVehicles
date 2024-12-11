@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
-import { lastValueFrom } from 'rxjs';
+import { forkJoin, lastValueFrom, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -45,5 +45,10 @@ export class FileService {
   private deleteFile(filePath: string): Promise<void> {
     const fileRef = this.storage.ref(filePath);
     return lastValueFrom(fileRef.delete());
+  }
+
+  getImageUrls(paths: string[]): Observable<string[]> {
+    const urlObservables = paths.map(path => this.storage.ref(path).getDownloadURL());
+    return forkJoin(urlObservables); // Combines all observables into one
   }
 }

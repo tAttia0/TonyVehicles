@@ -9,7 +9,7 @@ export const routes: Routes = [
   },
   {
     path: homeRouteName,
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    loadComponent: () => import('./pages/home/home.page').then((m) => m.HomePage),
   },
   {
     path: detailRouteName,

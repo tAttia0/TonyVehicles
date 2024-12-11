@@ -13,21 +13,24 @@ import { Component, Input } from '@angular/core';
 
 export class ImageSliderComponent {
 
-  private _imageFiles: File[] = [];
+  private _imageFiles: File[] | string[] = [];
   public imageUrls: string[] = []; // Array to store generated image URLs
 
   @Input({ required: true })
-  public get imageFiles(): File[] {
+  public get imageFiles(): File[] | string[] {
     return this._imageFiles;
   }
 
-  public set imageFiles(value: File[]) {
+  public set imageFiles(value: File[] | string[]) {
     this._imageFiles = value;
     this.generateImageUrls();
   }
 
   // Generate image URLs from the File[] array
   private generateImageUrls(): void {
-    this.imageUrls = this._imageFiles.map(file => URL.createObjectURL(file));
+    if(!this._imageFiles) return
+    this.imageUrls = this._imageFiles.map(file =>
+      file instanceof File ? URL.createObjectURL(file) : file
+    );
   }
 }

@@ -2,7 +2,7 @@
     <div class="carousel-inner">
         @for (imageUrl of imageUrls; track $index) {
         <div class="carousel-item active" [class.active]="$index === 0">
-            <img [src]="imageUrl" class="d-block w-100" alt="...">
+            <img [src]="imageUrl" class="d-block w-100" alt="...">            
         </div>
         }
     </div>

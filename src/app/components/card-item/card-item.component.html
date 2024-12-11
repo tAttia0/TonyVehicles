@@ -1,26 +1,28 @@
 <ion-card class="text-center">
-  <p style="font-size: xx-small;font-weight: bold;">{{StockNo}} 234420</p>
-  <!-- <app-image-slider></app-image-slider> -->
+  <p style="font-size: xx-small;font-weight: bold;">{{StockNo + " " + vehicle.StockNo}}</p>
+  <app-image-slider [imageFiles]="mergedImages"></app-image-slider>
   <ion-card-header>
     <ion-card-title color="primary" style="font-size: medium;font-weight: bold;">
-      2018 JEEP GRAND CHEROKEE
+      <!-- 2018 JEEP GRAND CHEROKEE -->
+      {{vehicle.Year +" " + vehicle.Brand + " " + vehicle.Model}}
     </ion-card-title>
     <ion-card-subtitle>
-      V8, HEMI, 6.4 L
+      <!-- V8, HEMI, 6.4 L -->
+      {{vehicle.Engine}}
     </ion-card-subtitle>
   </ion-card-header>
 
   <ion-card-content class="row row-cols-2 text-nowrap">
     <p class="col" style="font-size: xx-small;font-weight: bold;"><span
-        style="color: var(--ion-color-primary);">{{Mileage}}</span> 50,000</p>
-    <p class="col" style="font-size: xx-small;font-weight: bold;"><span style="color: var(--ion-color-primary);">{{Trim}}
-      </span>SUV</p>
-    <p class="col" style="font-size: xx-small;font-weight: bold;"><span style="color: var(--ion-color-primary);">{{Doors}}
-      </span>4</p>
+        style="color: var(--ion-color-primary);">{{Mileage}}</span>{{vehicle.Mileage |  number:'1.2-2'}}</p>
     <p class="col" style="font-size: xx-small;font-weight: bold;"><span
-        style="color: var(--ion-color-primary);">{{Drivetrain}}</span>4WD</p>
-
-
+        style="color: var(--ion-color-primary);">{{Trim}}
+      </span>{{vehicle.Trim}}</p>
+    <p class="col" style="font-size: xx-small;font-weight: bold;"><span
+        style="color: var(--ion-color-primary);">{{Doors}}
+      </span>{{vehicle.Doors}}</p>
+    <p class="col" style="font-size: xx-small;font-weight: bold;"><span
+        style="color: var(--ion-color-primary);">{{Drivetrain}}</span>{{vehicle.Drivetrain}}</p>
 
   </ion-card-content>
 </ion-card>
