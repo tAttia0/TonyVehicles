@@ -7,6 +7,7 @@ import { D_VEHICLE_BRANDS } from 'src/assets/data/vehicle-brands';
 import { D_VEHICLE_DOORS } from 'src/assets/data/vehicle-doors';
 import { D_VEHICLE_DRIVET } from 'src/assets/data/vehicle-drivetrain';
 import { D_VEHICLE_STATUS } from 'src/assets/data/vehicle-status';
+import { D_VEHICLE_STYLE } from 'src/assets/data/vehicle-style';
 import { D_VEHICLE_TRANSMISSION } from 'src/assets/data/vehicle-transmission';
 
 
@@ -24,6 +25,7 @@ export class VehicleFiledsComponent {
   vehicle: VehicleModel = {} as VehicleModel
   VehicleStatus = D_VEHICLE_STATUS
   Vehiclebrands = D_VEHICLE_BRANDS
+  VehicleStyle = D_VEHICLE_STYLE
   VehicleTransmission = D_VEHICLE_TRANSMISSION
   VehicleDrivet = D_VEHICLE_DRIVET
   StateList = D_STATE_CITY

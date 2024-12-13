@@ -4,7 +4,7 @@ import { IonButton, IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButto
 import { ToastrService } from 'ngx-toastr';
 import { C_ALERT_CONFIG, C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
 import { C_SAVE, E_CAR_TABS } from 'src/app/shared/app-constats';
-import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_ERROR_OCCURRED, MSG_VEHICLE_ADDED } from 'src/app/shared/app-message';
+import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_ERROR_OCCURRED, MSG_VEHICLE_ADDED } from 'src/app/shared/app-message';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { FileService } from 'src/app/shared/services/file-service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
@@ -58,9 +58,16 @@ export class VehicleEditPage {
       return false;
     }
 
+    const vehicleYear = Number(this.vehicle.Year)
+    if(isNaN(vehicleYear)) {
+      this.alertService.error(ERR_INVALID_YEAR_1, "", C_ALERT_CONFIG)
+      return false;
+    }
+      
     const currentYear = new Date().getFullYear();
-    if (this.vehicle.Year && (this.vehicle.Year < 1970 || this.vehicle.Year > currentYear)) {
-      this.alertService.error(ERR_INVALID_YEAR, "", C_ALERT_CONFIG)
+    
+    if (this.vehicle.Year && (vehicleYear < 1970 || vehicleYear > currentYear)) {
+      this.alertService.error(ERR_INVALID_YEAR_2, "", C_ALERT_CONFIG)
       return false;
     }
 

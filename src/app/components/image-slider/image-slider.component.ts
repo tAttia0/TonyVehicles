@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnDestroy } from '@angular/core';
 
 @Component({
   selector: 'app-image-slider',
@@ -11,11 +11,12 @@ import { Component, Input } from '@angular/core';
 })
 
 
-export class ImageSliderComponent {
+export class ImageSliderComponent implements OnDestroy {
 
   private _imageFiles: File[] | string[] = [];
   public imageUrls: string[] = []; // Array to store generated image URLs
-
+  carouselId = 'carousel-' + this.generateRandomID()
+  
   @Input({ required: true })
   public get imageFiles(): File[] | string[] {
     return this._imageFiles;
@@ -28,9 +29,19 @@ export class ImageSliderComponent {
 
   // Generate image URLs from the File[] array
   private generateImageUrls(): void {
-    if(!this._imageFiles) return
+    if (this._imageFiles.length === 0) return;
+
     this.imageUrls = this._imageFiles.map(file =>
       file instanceof File ? URL.createObjectURL(file) : file
     );
+  }
+
+  // Clean up object URLs when the component is destroyed
+  ngOnDestroy() {
+    this.imageUrls.forEach(url => URL.revokeObjectURL(url));
+  }
+
+  generateRandomID(): string{
+    return Math.random().toString(36).substring(2)
   }
 }

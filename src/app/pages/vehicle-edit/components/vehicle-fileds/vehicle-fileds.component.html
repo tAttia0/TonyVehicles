@@ -38,6 +38,15 @@
   </ion-item>
 
   <ion-item class="col">
+    <ion-select [label]="vehicleFields.Style" label-placement="stacked" [(ngModel)]="vehicle.Style"
+      (ionChange)="onChange()">
+      @for (item of VehicleStyle; track $index) {
+      <ion-select-option [value]="item.Description">{{item.Description}}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
+  <ion-item class="col">
     <ion-input [label]="vehicleFields.Trim" labelPlacement="stacked" [(ngModel)]="vehicle.Trim"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
@@ -106,4 +115,15 @@
       }
     </ion-select>
   </ion-item>
+
+  <ion-item class="col">
+    <ion-input [label]="vehicleFields.Dealer" labelPlacement="stacked" [(ngModel)]="vehicle.Dealer"
+      (ionInput)="onChange()"></ion-input>
+  </ion-item>
+
+  <ion-item class="col">
+    <ion-input inputmode="numeric" [label]="vehicleFields.Price" labelPlacement="stacked" [(ngModel)]="vehicle.Price"
+      (ionInput)="onChange()"></ion-input>
+  </ion-item>
+
 </div>

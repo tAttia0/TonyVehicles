@@ -11,16 +11,25 @@ import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
   imports: [CardItemComponent],
 })
 export class CardListComponent implements OnInit {
-  items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   VehicleList: VehicleModel[] = []
 
   constructor(private service: VehicleService) { }
 
   ngOnInit() {
     this.service.getAll().snapshotChanges().subscribe(rows => {
-      // console.log(rows)
+      this.VehicleList =[]
+      rows.map(c => {
+        this.VehicleList = [...this.VehicleList, c.payload.val() || {} as VehicleModel];
+      })
+
+      this.VehicleList.sort((a, b) => {
+        const timestampA = parseInt(a.id, 10); // Convert 'id' to number
+        const timestampB = parseInt(b.id, 10); // Convert 'id' to number
+        return timestampB - timestampA; // For descending order
+      });
     })
-    this.VehicleList
+
+    
   }
 
 }
