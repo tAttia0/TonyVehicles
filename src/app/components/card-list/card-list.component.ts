@@ -1,35 +1,43 @@
 import { Component, OnInit } from '@angular/core';
-import { CardItemComponent } from "../card-item/card-item.component";
-import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { VehicleService } from 'src/app/shared/services/vehicle.service';
+import { CardFilterComponent, SelectedFields } from '../card-filter/card-filter.component';
+import { CardItemComponent } from "../card-item/card-item.component";
 
 @Component({
   selector: 'app-card-list',
   standalone: true,
   templateUrl: './card-list.component.html',
   styleUrls: ['./card-list.component.scss'],
-  imports: [CardItemComponent],
+  imports: [CardItemComponent, CardFilterComponent],
 })
 export class CardListComponent implements OnInit {
-  VehicleList: VehicleModel[] = []
+  vehicleList: VehicleModel[] = []
+  filteredVehicleList: VehicleModel[] = []
+
+  selectedFields: SelectedFields = {} as SelectedFields
+
 
   constructor(private service: VehicleService) { }
 
   ngOnInit() {
-    this.service.getAll().snapshotChanges().subscribe(rows => {
-      this.VehicleList =[]
-      rows.map(c => {
-        this.VehicleList = [...this.VehicleList, c.payload.val() || {} as VehicleModel];
-      })
-
-      this.VehicleList.sort((a, b) => {
-        const timestampA = parseInt(a.id, 10); // Convert 'id' to number
-        const timestampB = parseInt(b.id, 10); // Convert 'id' to number
-        return timestampB - timestampA; // For descending order
-      });
+    this.service.getAll().subscribe(rows => {
+      this.vehicleList = rows
+      this.filteredVehicleList = rows
     })
-
-    
   }
 
+  filterVehicles(): void {
+    this.filteredVehicleList = [...this.vehicleList.filter(vehicle =>
+      (!this.selectedFields.Year || vehicle.Year.toLowerCase() === this.selectedFields.Year.toLowerCase()) &&
+      (!this.selectedFields.Brand || vehicle.Brand.toLowerCase() === this.selectedFields.Brand.toLowerCase()) &&
+      (!this.selectedFields.State || (vehicle.State + "-" + vehicle.City).toLowerCase() === this.selectedFields.State.toLowerCase())
+    )];
+  }
+
+  filteredValueChange(filteredValue: SelectedFields) {
+    console.log(filteredValue)
+    this.selectedFields = filteredValue
+    this.filterVehicles()
+  }
 }

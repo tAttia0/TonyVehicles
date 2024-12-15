@@ -1,22 +1,18 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, AfterViewInit, OnDestroy } from '@angular/core';
+
+declare var bootstrap: any; // Ensure Bootstrap is available globally
 
 @Component({
   selector: 'app-image-slider',
   standalone: true,
   templateUrl: './image-slider.component.html',
   styleUrls: ['./image-slider.component.scss'],
-  imports: [
-
-  ]
 })
-
-
-export class ImageSliderComponent implements OnDestroy {
-
+export class ImageSliderComponent implements AfterViewInit, OnDestroy {
   private _imageFiles: File[] | string[] = [];
   public imageUrls: string[] = []; // Array to store generated image URLs
-  carouselId = 'carousel-' + this.generateRandomID()
-  
+  carouselId = 'carousel-' + this.generateRandomID();
+
   @Input({ required: true })
   public get imageFiles(): File[] | string[] {
     return this._imageFiles;
@@ -36,12 +32,23 @@ export class ImageSliderComponent implements OnDestroy {
     );
   }
 
+  // Initialize the Bootstrap carousel explicitly
+  ngAfterViewInit(): void {
+    const carouselElement = document.getElementById(this.carouselId);
+    if (carouselElement) {
+      new bootstrap.Carousel(carouselElement, {
+        interval: 3000, // Slide interval (in ms)
+        ride: 'carousel', // Start the carousel automatically
+      });
+    }
+  }
+
   // Clean up object URLs when the component is destroyed
   ngOnDestroy() {
     this.imageUrls.forEach(url => URL.revokeObjectURL(url));
   }
 
-  generateRandomID(): string{
-    return Math.random().toString(36).substring(2)
+  generateRandomID(): string {
+    return Math.random().toString(36).substring(2);
   }
 }

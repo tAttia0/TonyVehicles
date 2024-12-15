@@ -1,14 +1,14 @@
 <ion-toolbar color="light">
-  <ion-title color="primary" slot="start">{{AppName}}</ion-title>
+  <!-- <ion-title color="primary" slot="start">{{AppName}}</ion-title> -->
   <ion-buttons slot="end">
     <ion-label class="fw-bolder font-small me-1" color="primary">
       <a class="text-decoration-none" [href] ="'tel:' + TonyNo">{{TonyName + " " + TonyNo}}</a>
     </ion-label>
     <ion-button class="fw-bolder font-small" color="primary" fill="solid" size="small"
       (click)="callBackClick()">{{CallBack}}</ion-button>
-      <ion-button class="fw-bolder font-small" color="primary" fill="solid" size="small"
-      (click)="carEditClick()">edit</ion-button>
+      <!-- <ion-button class="fw-bolder font-small" color="primary" fill="solid" size="small"
+      (click)="carEditClick()">{{Edit}}</ion-button> -->
   </ion-buttons>
-  <ion-progress-bar type="indeterminate"></ion-progress-bar>
-
+  <!-- <ion-progress-bar type="indeterminate"></ion-progress-bar> -->
+  <ion-progress-bar [value]="0"></ion-progress-bar>
 </ion-toolbar>

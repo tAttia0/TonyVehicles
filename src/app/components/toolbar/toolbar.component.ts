@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonButton, IonButtons, IonLabel, IonProgressBar, IonTitle, IonToolbar } from '@ionic/angular/standalone';
-import { C_APP_NAME, C_CALL_BACK, C_TONY_NAME, C_TONY_NO } from 'src/app/shared/app-constats';
+import { IonButton, IonButtons, IonLabel, IonProgressBar, IonToolbar } from '@ionic/angular/standalone';
+import { C_APP_NAME, C_CALL_BACK, C_EDIT, C_TONY_NAME, C_TONY_NO } from 'src/app/shared/app-constats';
 import { callbackRouteName, vehicleEditRouteName } from 'src/app/shared/app-router-name';
 
 @Component({
@@ -11,7 +11,6 @@ import { callbackRouteName, vehicleEditRouteName } from 'src/app/shared/app-rout
   styleUrls: ['./toolbar.component.scss'],
   imports: [IonLabel,
     IonToolbar,
-    IonTitle,
     IonButtons,
     IonButton,
     IonLabel,
@@ -27,6 +26,7 @@ export class ToolbarComponent implements OnInit {
   TonyNo = C_TONY_NO
   TonyName = C_TONY_NAME
   CallBack = C_CALL_BACK
+  Edit = C_EDIT
 
   router = inject(Router)
 
