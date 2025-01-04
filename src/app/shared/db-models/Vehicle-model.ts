@@ -1,7 +1,6 @@
 export const N_VehicleTable = "/Vehicle"
 
 export interface VehicleModel {
-    id: string,
     StockNo: string,
     Status: string,
     Brand: string,
@@ -22,6 +21,7 @@ export interface VehicleModel {
     Price: string,
     ExteriorImages: string[],
     InteriorImages: string[],
+    OfficialTrailer: string,
     timeStamp: string
 }
 
@@ -44,5 +44,6 @@ export enum E_VEHICLE_FIELDS {
     State = "STATE",
     Dealer = "DEALER",
     Price = "ESTIMATE PRICE",
+    OfficialTrailer = "OFFICIAL TRAILER",
 }
 

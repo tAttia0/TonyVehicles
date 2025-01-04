@@ -3,6 +3,10 @@
     <ion-input [label]="vehicleFields.StockNo" labelPlacement="stacked" [(ngModel)]="vehicle.StockNo"
     (ionInput)="onChange()">
   </ion-input>
+  <ion-button size="larg" fill="clear" (click)="onGetvehicle(vehicle.StockNo)">
+    <ion-icon slot="icon-only" src="assets/download-outline.svg"></ion-icon>
+  </ion-button>
+  
   </ion-item>
 
   <ion-item class="col">
@@ -125,5 +129,10 @@
     <ion-input inputmode="numeric" [label]="vehicleFields.Price" labelPlacement="stacked" [(ngModel)]="vehicle.Price"
       (ionInput)="onChange()"></ion-input>
   </ion-item>
-
+</div>
+<div class="row">
+  <ion-item class="col">
+    <ion-input [label]="vehicleFields.OfficialTrailer" labelPlacement="stacked" [(ngModel)]="vehicle.OfficialTrailer"
+      (ionInput)="onChange()"></ion-input>
+  </ion-item>
 </div>

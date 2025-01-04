@@ -22,9 +22,10 @@ export const C_SAVE = "SAVE"
 
 
 export enum E_CAR_TABS {
+    "SPECS" = "SPECS",
     "EXTERIOR"= "EXTERIOR",
     "INTERIOR" = "INTERIOR",
-    "SPECS" = "SPECS"
+    "OFFICIAL_TRAILER" ="OFFICIAL TRAILER"
 }
 
 

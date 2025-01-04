@@ -21,7 +21,7 @@
     </ion-segment>
 
     <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs.SPECS">
-      <app-vehicle-fileds [(value)]="vehicle"></app-vehicle-fileds>
+      <app-vehicle-fileds #vehicleFields [(value)]="vehicle" (getvehicleClick)="getvehicleClick($event)"></app-vehicle-fileds>
     </div>
 
     <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs.EXTERIOR">
@@ -45,4 +45,5 @@
     </div>
 
   </div>
+  
 </ion-content>

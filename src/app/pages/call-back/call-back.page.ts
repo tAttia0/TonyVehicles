@@ -40,12 +40,12 @@ export class CallBackPage {
 
   validFields(): boolean {
 
-    if(!this.callbackitem.customerName?.trim()){
+    if (!this.callbackitem.customerName?.trim()) {
       this.alertService.error(ERR_ENTER_YOUR_NAME, "", C_ALERT_CONFIG)
       return false
     }
 
-    if(!this.callbackitem.customerPhoneNumber?.trim()){
+    if (!this.callbackitem.customerPhoneNumber?.trim()) {
       this.alertService.error(ERR_PHONE_NUMBER_1, "", C_ALERT_CONFIG)
       return false
     }
@@ -62,7 +62,7 @@ export class CallBackPage {
   onSubmitClick() {
     if (!this.validFields()) return;
     this.callbackitem.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
-    this.service.addItem(this.callbackitem)
+    this.service.addItem(this.callbackitem.timeStamp, this.callbackitem)
 
     this.router.navigate([homeRouteName])
 

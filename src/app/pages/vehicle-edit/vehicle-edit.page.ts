@@ -1,10 +1,10 @@
 import { CommonModule, formatDate } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { IonButton, IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
 import { ToastrService } from 'ngx-toastr';
 import { C_ALERT_CONFIG, C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
 import { C_SAVE, E_CAR_TABS } from 'src/app/shared/app-constats';
-import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_ERROR_OCCURRED, MSG_VEHICLE_ADDED } from 'src/app/shared/app-message';
+import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_NOT_FOUND, MSG_VEHICLE_ADDED } from 'src/app/shared/app-message';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { FileService } from 'src/app/shared/services/file-service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
@@ -23,12 +23,13 @@ import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-file
     IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent, UploadImageComponent]
 })
 export class VehicleEditPage {
-
+  
   CarTabs = E_CAR_TABS
   Save = C_SAVE
-  ExteriorImages: File[] = []
-  InteriorImages: File[] = []
-
+  ExteriorImages: File[] | string[] = []
+  InteriorImages: File[] | string[] = []
+  
+  @ViewChild('vehicleFields') vehicleFiledsComponent!: VehicleFiledsComponent;
   vehicle: VehicleModel = {} as VehicleModel
 
   constructor(private storageService: FileService, private service: VehicleService, private alertService: ToastrService) { }
@@ -59,13 +60,13 @@ export class VehicleEditPage {
     }
 
     const vehicleYear = Number(this.vehicle.Year)
-    if(isNaN(vehicleYear)) {
+    if (isNaN(vehicleYear)) {
       this.alertService.error(ERR_INVALID_YEAR_1, "", C_ALERT_CONFIG)
       return false;
     }
-      
+
     const currentYear = new Date().getFullYear();
-    
+
     if (this.vehicle.Year && (vehicleYear < 1970 || vehicleYear > currentYear)) {
       this.alertService.error(ERR_INVALID_YEAR_2, "", C_ALERT_CONFIG)
       return false;
@@ -78,6 +79,25 @@ export class VehicleEditPage {
     return true;
   }
 
+  getvehicleClick(StockNo: string) {
+
+    this.service.getItem(StockNo).subscribe(vehicle => {
+      Object.assign(this.vehicle, {});
+      this.ExteriorImages = []
+      this.InteriorImages = []
+      if (!vehicle) {
+        this.alertService.error(ERR_VEHICLE_NOT_FOUND, "", C_ALERT_CONFIG)
+        return
+      }
+      Object.assign(this.vehicle, vehicle);
+      this.ExteriorImages = this.vehicle?.ExteriorImages ? [...this.vehicle.ExteriorImages] : [];
+      this.InteriorImages = this.vehicle?.InteriorImages ? [...this.vehicle.InteriorImages] : [];
+
+      this.vehicleFiledsComponent.setListOptions()
+    })
+
+  }
+
   async onSaveClick() {
 
     if (!this.validFields()) return;
@@ -85,22 +105,27 @@ export class VehicleEditPage {
     let interiorDownloadURLs: string[] = []
     try {
       // Upload files and get download URLs
-      this.vehicle.id = Date.now().toString()
-      const StoragePath = C_VEHICLE_STORAGE_PATH + this.vehicle.id + "/"
-      exteriorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_EXTERIOR_STORAGE_PATH, this.ExteriorImages);
-      interiorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages);
+      const StoragePath = C_VEHICLE_STORAGE_PATH + this.vehicle.StockNo + "/"
+
+      if (this.isFileArray(this.ExteriorImages))
+        exteriorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_EXTERIOR_STORAGE_PATH, this.ExteriorImages as File[]);
+
+      if (this.isFileArray(this.InteriorImages))
+        interiorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages as File[]);
+
+      console.log(exteriorDownloadURLs)
       this.vehicle.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
       // Add record with the array of image URLs
-      await this.service.addItem({
+      await this.service.addItem(this.vehicle.StockNo, {
         ...this.vehicle,
-        ExteriorImages: exteriorDownloadURLs,
-        InteriorImages: interiorDownloadURLs,
+        ExteriorImages: exteriorDownloadURLs.length ? exteriorDownloadURLs: this.vehicle.ExteriorImages,
+        InteriorImages: interiorDownloadURLs.length ? interiorDownloadURLs : this.vehicle.InteriorImages,
       });
+
       this.alertService.success(MSG_VEHICLE_ADDED, "", C_ALERT_CONFIG)
 
-    } catch (error) {
-      this.alertService.error(ERR_VEHICLE_ERROR_OCCURRED, "", C_ALERT_CONFIG)
-      console.error('Error occurred:', error);
+    } catch (error: any) {
+      this.alertService.error(error, "", C_ALERT_CONFIG)
 
       // Rollback: Delete all uploaded files if something goes wrong
       await this.storageService.deleteFiles(exteriorDownloadURLs);
@@ -108,21 +133,9 @@ export class VehicleEditPage {
     }
   }
 
-  // let item = await this.service.addItem(this.vehicle)
-  // if (item.key) {
 
-  // }
+  isFileArray(ImageFiles: any): boolean {
+    return Array.isArray(ImageFiles) && ImageFiles.every((item) => item instanceof File);
 
+  }
 }
-
-//   async onFileChange(arg0: any) {
-//   console.log("test")
-//   return
-//   const f: File = arg0.target.files[0]
-//   const path = "/images/" + f.name
-
-
-//   const uploaddate = await this.fireStorage.upload(path, f)
-//   const url = await uploaddate.ref.getDownloadURL()
-//   console.log(url)
-// }

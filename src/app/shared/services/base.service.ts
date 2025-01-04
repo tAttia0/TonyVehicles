@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 export class BaseService<tableModel> {
 
   dbPath = "/"
-  tableRef!: AngularFireList<tableModel>; 
+  tableRef!: AngularFireList<tableModel>;
 
   constructor(public db: AngularFireDatabase) { }
 
@@ -20,13 +20,13 @@ export class BaseService<tableModel> {
     const filteredRef = this.db.list<tableModel>(this.dbPath, query);
     return filteredRef.valueChanges();
   }
-  
+
   getItem(id: string) {
-    return this.db.object(this.dbPath + "/" + id)
+    return this.db.object<tableModel>(this.dbPath + "/" + id).valueChanges()
   }
 
-  addItem(item: tableModel) {
-    return this.tableRef.push(item)
+  addItem(id: string, item: tableModel) {
+    return this.tableRef.set(id, item)
   }
 
   updateItem(id: string, item: tableModel) {
