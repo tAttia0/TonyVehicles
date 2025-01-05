@@ -1,9 +1,9 @@
 import { CommonModule, formatDate } from '@angular/common';
 import { Component, ViewChild } from '@angular/core';
-import { IonButton, IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButton, IonIcon } from '@ionic/angular/standalone';
 import { ToastrService } from 'ngx-toastr';
 import { C_ALERT_CONFIG, C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
-import { C_SAVE, E_CAR_TABS } from 'src/app/shared/app-constats';
+import { C_CAR_TABS, C_SAVE } from 'src/app/shared/app-constats';
 import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_NOT_FOUND, MSG_VEHICLE_ADDED } from 'src/app/shared/app-message';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { FileService } from 'src/app/shared/services/file-service';
@@ -19,12 +19,12 @@ import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-file
   templateUrl: './vehicle-edit.page.html',
   styleUrls: ['./vehicle-edit.page.scss'],
   standalone: true,
-  imports: [IonButton, IonLabel, IonSegmentButton, IonSegment, IonContent,
+  imports: [IonButton, IonLabel, IonSegmentButton, IonSegment, IonContent,IonIcon,
     IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent, UploadImageComponent]
 })
 export class VehicleEditPage {
   
-  CarTabs = E_CAR_TABS
+  CarTabs = [...C_CAR_TABS.slice(0, C_CAR_TABS.length - 1)] 
   Save = C_SAVE
   ExteriorImages: File[] | string[] = []
   InteriorImages: File[] | string[] = []
@@ -113,7 +113,6 @@ export class VehicleEditPage {
       if (this.isFileArray(this.InteriorImages))
         interiorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages as File[]);
 
-      console.log(exteriorDownloadURLs)
       this.vehicle.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
       // Add record with the array of image URLs
       await this.service.addItem(this.vehicle.StockNo, {
@@ -133,9 +132,9 @@ export class VehicleEditPage {
     }
   }
 
-
   isFileArray(ImageFiles: any): boolean {
     return Array.isArray(ImageFiles) && ImageFiles.every((item) => item instanceof File);
 
   }
+  
 }

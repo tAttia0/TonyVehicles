@@ -43,7 +43,8 @@ export enum E_VEHICLE_FIELDS {
     City = "CITY",
     State = "STATE",
     Dealer = "DEALER",
-    Price = "ESTIMATE PRICE",
+    Price = "EST. PRICE",
     OfficialTrailer = "OFFICIAL TRAILER",
+    timeStamp = "ADDED"
 }
 

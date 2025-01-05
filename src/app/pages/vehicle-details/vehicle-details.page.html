@@ -1,11 +1,45 @@
 <ion-header [translucent]="true">
-    <app-toolbar></app-toolbar>
+  <app-toolbar></app-toolbar>
 </ion-header>
 
 <ion-content>
-  <div class="row">
-    <!-- <app-image-slider class="col-8"></app-image-slider> -->
+  <div class="container mx-width">
+
+    <ion-segment #selectedSegment value="{{CarTabs[0].desc}}">
+      @for (item of CarTabs; track $index) {
+        <ion-segment-button value="{{CarTabs[$index].desc}}" layout="icon-start">
+          <ion-icon [src]="CarTabs[$index].icon"></ion-icon>
+          <ion-label class="d-none d-md-block">{{CarTabs[$index].desc}}</ion-label>
+        </ion-segment-button>
+      }      
+    </ion-segment>
+
+    <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs[0].desc">
+
+      <app-vehicle-fileds [vehicle]="vehicle"></app-vehicle-fileds>
+    </div>
+
+    <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs[1].desc">
+
+      <app-image-slider [imageFiles]="ExteriorImages"></app-image-slider>
+    </div>
+
+    <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs[2].desc">
+
+      <app-image-slider [imageFiles]="InteriorImages"></app-image-slider>
+
+    </div>
+
+    <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs[3].desc">
+      <app-youtube-player [videoId]="vehicle.OfficialTrailer"></app-youtube-player>
+    </div>
+
+
+    <div class="text-end p-3">
+      <ion-button (click)="onClick()">{{Home}}</ion-button>
+    </div>
+
   </div>
 
-  
+
 </ion-content>

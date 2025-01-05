@@ -1,3 +1,5 @@
+import { CAR_TABS_MODEL } from "./app-models"
+
 export const C_APP_NAME = "TONY VEHICLES"
 
 
@@ -19,13 +21,15 @@ export const C_SELECT_ALL = "ALL"
 
 export const C_UPLOAD_PHOTOS = "UPLOAD PHOTOS"
 export const C_SAVE = "SAVE"
+export const C_DETAILS = "DETAILS"
+export const C_HOME = "HOME"
 
 
-export enum E_CAR_TABS {
-    "SPECS" = "SPECS",
-    "EXTERIOR"= "EXTERIOR",
-    "INTERIOR" = "INTERIOR",
-    "OFFICIAL_TRAILER" ="OFFICIAL TRAILER"
-}
+export const C_CAR_TABS: CAR_TABS_MODEL[] = [
+    { desc: "SPECS", icon: "assets/specs.svg" },
+    { desc: "EXTERIOR", icon: "assets/car-sport-outline.svg" },
+    { desc: "INTERIOR", icon: "assets/car-seat.svg" },
+    { desc: "OFFICIAL TRAILER", icon: "assets/official-trailer.svg" }
+]
 
 

@@ -36,7 +36,6 @@ export class CardListComponent implements OnInit {
   }
 
   filteredValueChange(filteredValue: SelectedFields) {
-    console.log(filteredValue)
     this.selectedFields = filteredValue
     this.filterVehicles()
   }

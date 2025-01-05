@@ -1,26 +1,33 @@
 <ion-card class="text-center">
   <div class="d-flex justify-content-around pt-1">
-    <div class="m-0" style="font-size: xx-small;font-weight: bold;">{{vehicleFields.StockNo + " " + vehicle.StockNo}}</div>
+    <div class="m-0" style="font-size: xx-small;font-weight: bold;">{{vehicleFields.StockNo + " " + vehicle.StockNo}}
+    </div>
     <div class="m-0" style="font-size: xx-small;font-weight: bold;">{{vehicle.Status}}</div>
   </div>
-  
+
   <ion-card-title color="primary" style="font-size: medium;font-weight: bold;">
     {{vehicle.Year +" " + vehicle.Brand + " " + vehicle.Model}}
   </ion-card-title>
   <app-image-slider [imageFiles]="mergedImages"></app-image-slider>
 
 
-  <ion-card-content class="row row-cols-2 text-nowrap">
-    <app-card-item-box class="col" [title]="vehicleFields.Mileage"
-      value="{{vehicle.Mileage | number:'1.0'}}"></app-card-item-box>
+  <ion-card-content>
+    <div class="row row-cols-2 text-nowrap">
 
-    <app-card-item-box class="col" [title]="vehicleFields.Engine" [value]="vehicle.Engine"></app-card-item-box>
-    <app-card-item-box class="col" [title]="vehicleFields.Trim" [value]="vehicle.Trim"></app-card-item-box>
+      <app-card-item-box class="col" [title]="vehicleFields.Mileage"
+        value="{{vehicle.Mileage | number:'1.0'}}"></app-card-item-box>
 
-    <app-card-item-box class="col" [title]="vehicleFields.Doors" [value]="vehicle.Doors"></app-card-item-box>
+      <app-card-item-box class="col" [title]="vehicleFields.Engine" [value]="vehicle.Engine"></app-card-item-box>
+      <app-card-item-box class="col" [title]="vehicleFields.Trim" [value]="vehicle.Trim"></app-card-item-box>
 
-    <app-card-item-box class="col" [title]="vehicleFields.Drivetrain" [value]="vehicle.Drivetrain"></app-card-item-box>
-    <app-card-item-box class="col" [title]="vehicleFields.Price" [value]="vehicle.Price"></app-card-item-box>
+      <app-card-item-box class="col" [title]="vehicleFields.Doors" [value]="vehicle.Doors"></app-card-item-box>
 
+      <app-card-item-box class="col" [title]="vehicleFields.Drivetrain"
+        [value]="vehicle.Drivetrain"></app-card-item-box>
+      <app-card-item-box class="col" [title]="vehicleFields.Price" [value]="vehicle.Price"></app-card-item-box>
+    </div>
+    <div class="row">
+      <ion-button size="small" expand="block" (click) = "onDetailsCLick(vehicle.StockNo)">{{C_Details}}</ion-button>
+    </div>
   </ion-card-content>
 </ion-card>
