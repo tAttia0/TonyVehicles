@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
 })
 export class VehicleFiledsComponent {
 
-  fontSize = E_FONT_SIZE.medium
+  fontSize = E_FONT_SIZE.small
   @Input({ required: true }) vehicle: VehicleModel = {} as VehicleModel;
   vehicleFields = E_VEHICLE_FIELDS
 }

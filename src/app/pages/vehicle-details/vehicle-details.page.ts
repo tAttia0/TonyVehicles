@@ -26,7 +26,7 @@ import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-file
     ToolbarComponent, IonSegment, IonSegmentButton,
     ImageSliderComponent,
     VehicleFiledsComponent
-]
+  ]
 })
 export class VehicleDetailsPage implements OnInit {
 
@@ -37,7 +37,7 @@ export class VehicleDetailsPage implements OnInit {
   ExteriorImages: File[] | string[] = []
   InteriorImages: File[] | string[] = []
 
-  constructor(private route: ActivatedRoute,private router: Router, private service: VehicleService, private alertService: ToastrService) { }
+  constructor(private route: ActivatedRoute, private router: Router, private service: VehicleService, private alertService: ToastrService) { }
 
   ngOnInit() {
     const StockNo = this.route.snapshot.paramMap.get(idRouteExtName) ?? "";
@@ -64,6 +64,5 @@ export class VehicleDetailsPage implements OnInit {
 
   onClick() {
     this.router.navigate(["/" + homeRouteName]);
-
   }
 }

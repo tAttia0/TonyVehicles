@@ -1,6 +1,6 @@
 import { CommonModule, formatDate } from '@angular/common';
 import { Component, ViewChild } from '@angular/core';
-import { IonButton, IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButton, IonIcon } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonHeader, IonIcon, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
 import { ToastrService } from 'ngx-toastr';
 import { C_ALERT_CONFIG, C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
 import { C_CAR_TABS, C_SAVE } from 'src/app/shared/app-constats';
@@ -9,6 +9,7 @@ import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle
 import { FileService } from 'src/app/shared/services/file-service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { VinValidator } from 'src/app/shared/vin-validator';
+// import vehicleData from 'src/assets/data/data.json'; // Adjust the path to your file
 import { ImageSliderComponent } from "../../components/image-slider/image-slider.component";
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { UploadImageComponent } from "./components/upload-image/upload-image.component";
@@ -19,16 +20,16 @@ import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-file
   templateUrl: './vehicle-edit.page.html',
   styleUrls: ['./vehicle-edit.page.scss'],
   standalone: true,
-  imports: [IonButton, IonLabel, IonSegmentButton, IonSegment, IonContent,IonIcon,
+  imports: [IonButton, IonLabel, IonSegmentButton, IonSegment, IonContent, IonIcon,
     IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent, UploadImageComponent]
 })
 export class VehicleEditPage {
-  
-  CarTabs = [...C_CAR_TABS.slice(0, C_CAR_TABS.length - 1)] 
+
+  CarTabs = [...C_CAR_TABS.slice(0, C_CAR_TABS.length - 2)]
   Save = C_SAVE
   ExteriorImages: File[] | string[] = []
   InteriorImages: File[] | string[] = []
-  
+
   @ViewChild('vehicleFields') vehicleFiledsComponent!: VehicleFiledsComponent;
   vehicle: VehicleModel = {} as VehicleModel
 
@@ -49,9 +50,11 @@ export class VehicleEditPage {
 
     Object.keys(E_VEHICLE_FIELDS).forEach((element) => {
       const value = this.vehicle[element as keyof VehicleModel];
-      if (value === undefined || value === null || value.toString().trim() === "") {
-        invalidFields.push(element);
-      }
+
+      if (!(element == "OfficialTrailer" || element == "SafetyTest"))
+        if (value === undefined || value === null || value.toString().trim() === "") {
+          invalidFields.push(element);
+        }
     });
 
     if (invalidFields.length > 0) {
@@ -117,7 +120,7 @@ export class VehicleEditPage {
       // Add record with the array of image URLs
       await this.service.addItem(this.vehicle.StockNo, {
         ...this.vehicle,
-        ExteriorImages: exteriorDownloadURLs.length ? exteriorDownloadURLs: this.vehicle.ExteriorImages,
+        ExteriorImages: exteriorDownloadURLs.length ? exteriorDownloadURLs : this.vehicle.ExteriorImages,
         InteriorImages: interiorDownloadURLs.length ? interiorDownloadURLs : this.vehicle.InteriorImages,
       });
 
@@ -136,5 +139,35 @@ export class VehicleEditPage {
     return Array.isArray(ImageFiles) && ImageFiles.every((item) => item instanceof File);
 
   }
-  
+
+  // onTempClick() {
+  //   vehicleData.Vehicles.forEach(x => {
+  //     const tempVehicle: VehicleModel = {
+  //       StockNo: x.StockNumber,
+  //       Status: "AVAILABLE",
+  //       Brand: x.Make,
+  //       Model: x.Model,
+  //       Trim: x.Trim,
+  //       Style: x.BodyType,
+  //       Engine: x.Engine.replace("LITER","L"),
+  //       Transmission: x.Transmission,
+  //       ExteriorColor: x.ExteriorColor ?? "",
+  //       Year: x.Year.toString(),
+  //       Mileage: x.Odometer.toString(),
+  //       Doors: x.Doors,
+  //       Drivetrain: x.Drivetrain,
+  //       VIN: x.Vin,
+  //       City: "NEWORK",
+  //       State: "NJ",
+  //       Dealer: "PYRAMIDS AUTO OUTLET",
+  //       Price: x.VehiclePrice.toString(),
+  //       ExteriorImages: [],
+  //       InteriorImages: [],
+  //       OfficialTrailer: "",
+  //       timeStamp: formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
+  //     }
+  //     // console.log(tempVehicle)
+  //     this.service.addItem(tempVehicle.StockNo, {...tempVehicle});
+  //   })
+  // }
 }

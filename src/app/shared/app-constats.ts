@@ -29,7 +29,8 @@ export const C_CAR_TABS: CAR_TABS_MODEL[] = [
     { desc: "SPECS", icon: "assets/specs.svg" },
     { desc: "EXTERIOR", icon: "assets/car-sport-outline.svg" },
     { desc: "INTERIOR", icon: "assets/car-seat.svg" },
-    { desc: "OFFICIAL TRAILER", icon: "assets/official-trailer.svg" }
+    { desc: "OFFICIAL TRAILER", icon: "assets/official-trailer.svg" },
+    { desc: "SAFETY TEST", icon: "assets/safety.svg" }
 ]
 
 

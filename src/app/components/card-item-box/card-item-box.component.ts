@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core';
 
 export enum E_FONT_SIZE {
-  small = "x-small",
-  medium = "medium",
+  xsmall = "x-small",
+  small = "small",
 }
 @Component({
   selector: 'app-card-item-box',
@@ -14,6 +14,6 @@ export class CardItemBoxComponent {
 
   @Input({ required: true }) title: string = ''
   @Input({ required: true }) value: string = ''
-  @Input({ required: false }) FontSize: E_FONT_SIZE = E_FONT_SIZE.small
+  @Input({ required: false }) FontSize: E_FONT_SIZE = E_FONT_SIZE.xsmall
 
 }

@@ -4,7 +4,9 @@ export interface VehicleDrivetrainModel {
 
 
 export const D_VEHICLE_DRIVET: VehicleDrivetrainModel[] = [
-    {Description: "2WD"},
+    {Description: "FWD"},
+    {Description: "RWD"},
     {Description: "4WD"},
     {Description: "AWD"},
+    {Description: "2WD"},
 ]

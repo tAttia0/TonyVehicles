@@ -1,6 +1,6 @@
 <app-card-filter (valueChange)="filteredValueChange($event)"></app-card-filter>
 
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
+<div class="row row-cols-1 row-cols-sm-2">
     @for (item of filteredVehicleList; track $index) {
     <app-card-item class="col" [vehicle]="item"></app-card-item>
     }

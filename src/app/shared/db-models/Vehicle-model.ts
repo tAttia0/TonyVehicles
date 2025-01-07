@@ -22,6 +22,7 @@ export interface VehicleModel {
     ExteriorImages: string[],
     InteriorImages: string[],
     OfficialTrailer: string,
+    SafetyTest: string,
     timeStamp: string
 }
 
@@ -45,6 +46,7 @@ export enum E_VEHICLE_FIELDS {
     Dealer = "DEALER",
     Price = "EST. PRICE",
     OfficialTrailer = "OFFICIAL TRAILER",
+    SafetyTest = "SAFETY TEST",
     timeStamp = "ADDED"
 }
 

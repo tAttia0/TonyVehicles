@@ -1,4 +1,4 @@
-import { Component, Input, AfterViewInit, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 
 declare var bootstrap: any; // Ensure Bootstrap is available globally
 
@@ -25,6 +25,7 @@ export class ImageSliderComponent implements AfterViewInit, OnDestroy {
 
   // Generate image URLs from the File[] array
   private generateImageUrls(): void {
+    this.imageUrls = []    
     if (this._imageFiles.length === 0) return;
 
     this.imageUrls = this._imageFiles.map(file =>
