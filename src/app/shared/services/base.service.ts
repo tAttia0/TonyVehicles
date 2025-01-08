@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFireDatabase, AngularFireList } from '@angular/fire/compat/database';
 import { Observable } from 'rxjs';
+import { InfiniteScrollService } from './InfiniteScrollService';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class BaseService<tableModel> {
   dbPath = "/"
   tableRef!: AngularFireList<tableModel>;
 
-  constructor(public db: AngularFireDatabase) { }
+  constructor(public db: AngularFireDatabase,private infiniteScrollService: InfiniteScrollService<tableModel>) { }
 
   getAll() {
     return this.tableRef.valueChanges()
@@ -35,6 +36,14 @@ export class BaseService<tableModel> {
 
   deleteItem(id: string) {
     return this.tableRef.remove(id)
+  }
+
+  getPaginatedItems(): Observable<tableModel[]> {
+    return this.infiniteScrollService.getPaginatedItems(this.dbPath);
+  }
+
+  resetPagination(): void {
+    this.infiniteScrollService.resetPagination();
   }
 
 }

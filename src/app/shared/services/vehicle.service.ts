@@ -18,18 +18,23 @@ export class VehicleService extends BaseService<VehicleModel> {
 
   override getAll(): Observable<VehicleModel[]> {
     return super.getAll().pipe(
-      map((vehicles: VehicleModel[]) => {
-        // Custom sorting function for descending order based on 'id'
-        vehicles.sort((a: any, b: any) => {
-          const timestampA = parseInt(a.id, 10); // Convert 'id' to number
-          const timestampB = parseInt(b.id, 10); // Convert 'id' to number
-          return timestampB - timestampA; // For descending order
-        });
-
-        this.getUniqueValues(vehicles)
-        return vehicles;
-      })
+      map((vehicles: VehicleModel[]) => this.sortVehicles(vehicles))
     );
+  }
+
+  override getPaginatedItems(): Observable<VehicleModel[]> {
+    return super.getPaginatedItems().pipe(
+      map((vehicles: VehicleModel[]) => this.sortVehicles(vehicles))
+    );
+  }
+
+  private sortVehicles(vehicles: VehicleModel[]): VehicleModel[] {
+    vehicles.sort((a: any, b: any) => {
+      const timestampA = parseInt(a.id, 10);
+      const timestampB = parseInt(b.id, 10);
+      return timestampB - timestampA; // Descending order
+    });
+    return vehicles;
   }
 
   getUniqueValues(vehicles: VehicleModel[]) {
