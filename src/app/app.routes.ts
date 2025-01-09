@@ -16,7 +16,6 @@ export const routes: Routes = [
     path: detailRouteName + idRouteExtSeperator +  idRouteExtName,
     loadComponent: () => import('./pages/vehicle-details/vehicle-details.page').then((m) => m.VehicleDetailsPage),
   },
-
   {
     path: callbackRouteName,
     loadComponent: () => import('./pages/call-back/call-back.page').then(m => m.CallBackPage)

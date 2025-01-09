@@ -25,7 +25,7 @@ export class ImageSliderComponent implements AfterViewInit, OnDestroy {
 
   // Generate image URLs from the File[] array
   private generateImageUrls(): void {
-    this.imageUrls = []    
+    this.imageUrls = [];
     if (this._imageFiles.length === 0) return;
 
     this.imageUrls = this._imageFiles.map(file =>
@@ -33,14 +33,33 @@ export class ImageSliderComponent implements AfterViewInit, OnDestroy {
     );
   }
 
-  // Initialize the Bootstrap carousel explicitly
+  // Initialize the Bootstrap carousel explicitly and set up event listener
   ngAfterViewInit(): void {
     const carouselElement = document.getElementById(this.carouselId);
     if (carouselElement) {
-      new bootstrap.Carousel(carouselElement, {
+      const carousel = new bootstrap.Carousel(carouselElement, {
         interval: 3000, // Slide interval (in ms)
         ride: 'carousel', // Start the carousel automatically
       });
+
+      // Listen for the slide event to load images dynamically
+      carouselElement.addEventListener('slid.bs.carousel', (event: Event) => {
+        this.loadImageOnSlide(event, carouselElement);
+      });
+    }
+  }
+
+  // Dynamically load the image based on the slide
+  private loadImageOnSlide(event: Event, carouselElement: HTMLElement): void {
+    const activeItem = carouselElement.querySelector('.carousel-item.active') as HTMLElement;
+    if (activeItem) {
+      const imageElement = activeItem.querySelector('img') as HTMLImageElement;
+      if (imageElement) {
+        const index = Array.from(carouselElement.querySelectorAll('.carousel-item')).indexOf(activeItem);
+        if (this.imageUrls[index]) {
+          imageElement.src = this.imageUrls[index];
+        }
+      }
     }
   }
 
