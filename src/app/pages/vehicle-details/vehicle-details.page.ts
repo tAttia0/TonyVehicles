@@ -57,7 +57,6 @@ export class VehicleDetailsPage implements OnInit {
       Object.assign(this.vehicle, vehicle);
       this.ExteriorImages = this.vehicle?.ExteriorImages ? [...this.vehicle.ExteriorImages] : [];
       this.InteriorImages = this.vehicle?.InteriorImages ? [...this.vehicle.InteriorImages] : [];
-      console.log(this.vehicle)
     })
 
   }

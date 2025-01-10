@@ -72,7 +72,6 @@ export class CardListComponent implements OnInit {
   }
 
   onIonInfinite(event: any) {
-    console.log(event)
     this.loadPaginatedData(event);
   }
 }

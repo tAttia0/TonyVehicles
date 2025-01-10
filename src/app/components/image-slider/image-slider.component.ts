@@ -37,9 +37,10 @@ export class ImageSliderComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const carouselElement = document.getElementById(this.carouselId);
     if (carouselElement) {
+      const isFastNetwork = this.isFastNetwork();
       const carousel = new bootstrap.Carousel(carouselElement, {
-        interval: 3000, // Slide interval (in ms)
-        ride: 'carousel', // Start the carousel automatically
+        interval: isFastNetwork ? 3000 : 5000, // Slide interval (in ms)
+        ride: isFastNetwork ? 'carousel' : '', // Start the carousel automatically
       });
 
       // Listen for the slide event to load images dynamically
@@ -70,5 +71,22 @@ export class ImageSliderComponent implements AfterViewInit, OnDestroy {
 
   generateRandomID(): string {
     return Math.random().toString(36).substring(2);
+  }
+
+  private isFastNetwork(): boolean {
+    const connection = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
+    if (connection) {
+      const { effectiveType, downlink } = connection;
+      // If it's 4G, check the downlink to determine if it's fast or slow
+      if (effectiveType === '4g') {
+        // Consider 4G fast if downlink is greater than 10 Mbps
+        return downlink >= 10;
+      }
+
+      // Consider wifi and 3g networks as fast
+      return effectiveType === 'wifi' || effectiveType === '5g';
+    }
+
+    return true; // Default to fast if the connection API is unavailable
   }
 }
