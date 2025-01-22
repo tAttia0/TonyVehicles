@@ -35,7 +35,11 @@ export class CardListComponent implements OnInit {
   
     if (this.searchQuery) {
       this.service.getFilteredItems(this.searchQuery).then(items => {
-        this.vehicleList = [...items];
+        this.vehicleList = [...items].sort((a, b) => {
+          const dateA = new Date(a.timeStamp.replace(/-/g, '/'));
+          const dateB = new Date(b.timeStamp.replace(/-/g, '/'));
+          return dateB.getTime() - dateA.getTime(); // Sort in descending order
+        });
         this.hasMoreData = false;  
       }).catch(error => this.alertService.error(error.message));
     } else {
