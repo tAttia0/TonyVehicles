@@ -9,11 +9,11 @@ import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle
 import { FileService } from 'src/app/shared/services/file-service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { VinValidator } from 'src/app/shared/vin-validator';
-// import vehicleData from 'src/assets/data/data.json'; // Adjust the path to your file
 import { ImageSliderComponent } from "../../components/image-slider/image-slider.component";
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { UploadImageComponent } from "./components/upload-image/upload-image.component";
 import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-fileds.component';
+import { DatabaseMigrationService } from 'src/app/shared/services/database-migration.service';
 
 @Component({
   selector: 'app-vehicle-edit',
@@ -33,7 +33,10 @@ export class VehicleEditPage {
   @ViewChild('vehicleFields') vehicleFiledsComponent!: VehicleFiledsComponent;
   vehicle: VehicleModel = {} as VehicleModel
 
-  constructor(private storageService: FileService, private service: VehicleService, private alertService: ToastrService) { }
+  constructor(private storageService: FileService, 
+    private service: VehicleService, 
+    private databaseMigrationService: DatabaseMigrationService,
+    private alertService: ToastrService) { }
 
   validFields(): boolean {
     if (!this.ExteriorImages || this.ExteriorImages.length == 0) {
@@ -141,33 +144,6 @@ export class VehicleEditPage {
   }
 
   // onTempClick() {
-  //   vehicleData.Vehicles.forEach(x => {
-  //     const tempVehicle: VehicleModel = {
-  //       StockNo: x.StockNumber,
-  //       Status: "AVAILABLE",
-  //       Brand: x.Make,
-  //       Model: x.Model,
-  //       Trim: x.Trim,
-  //       Style: x.BodyType,
-  //       Engine: x.Engine.replace("LITER","L"),
-  //       Transmission: x.Transmission,
-  //       ExteriorColor: x.ExteriorColor ?? "",
-  //       Year: x.Year.toString(),
-  //       Mileage: x.Odometer.toString(),
-  //       Doors: x.Doors,
-  //       Drivetrain: x.Drivetrain,
-  //       VIN: x.Vin,
-  //       City: "NEWORK",
-  //       State: "NJ",
-  //       Dealer: "PYRAMIDS AUTO OUTLET",
-  //       Price: x.VehiclePrice.toString(),
-  //       ExteriorImages: [],
-  //       InteriorImages: [],
-  //       OfficialTrailer: "",
-  //       timeStamp: formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
-  //     }
-  //     // console.log(tempVehicle)
-  //     this.service.addItem(tempVehicle.StockNo, {...tempVehicle});
-  //   })
+  //   this.databaseMigrationService.addSearchIndexToExistingRecords()
   // }
 }

@@ -9,7 +9,7 @@
       @for (item of CarTabs; track $index) {
       @if (!(
       ($index === 3 && !vehicle.OfficialTrailer) ||
-      ($index === 4 && !vehicle.SafetyTest)
+      ($index === 4 && !vehicle.SafetyTestVideo)
       )) {
       <ion-segment-button value="{{CarTabs[$index].desc}}" layout="icon-start">
         <ion-icon [src]="CarTabs[$index].icon"></ion-icon>
@@ -37,7 +37,7 @@
     </div>
 
     <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs[4].desc">
-      <app-youtube-player [videoId]="vehicle.SafetyTest"></app-youtube-player>
+      <app-youtube-player [videoId]="vehicle.SafetyTestVideo"></app-youtube-player>
     </div>
 
     <div class="text-end p-3">

@@ -1,12 +1,14 @@
-<app-card-filter (valueChange)="filteredValueChange($event)"></app-card-filter>
+<app-card-filter (valueChange)="searchValueChanged($event)"></app-card-filter>
 
 <div class="row row-cols-1 row-cols-sm-2">
-    @for (item of filteredVehicleList; track $index) {
+    @for (item of vehicleList; track $index) {
     <app-card-item class="col" [vehicle]="item"></app-card-item>
     }
 </div>
 
+@if(!searchQuery){
 <ion-infinite-scroll threshold="100px" (ionInfinite)="onIonInfinite($event)">
-    <ion-infinite-scroll-content loadingSpinner="bubbles"
-        loadingText="Loading more ..."></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more ..."></ion-infinite-scroll-content>
 </ion-infinite-scroll>
+
+}

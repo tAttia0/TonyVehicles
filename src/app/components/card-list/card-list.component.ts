@@ -1,74 +1,60 @@
 import { Component, OnInit } from '@angular/core';
-import { IonInfiniteScroll, IonInfiniteScrollContent } from '@ionic/angular/standalone';
-import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { IonInfiniteScroll,IonInfiniteScrollContent } from '@ionic/angular/standalone';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
-import { CardFilterComponent, SelectedFields } from '../card-filter/card-filter.component';
+import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { CardFilterComponent } from "../card-filter/card-filter.component";
 import { CardItemComponent } from "../card-item/card-item.component";
+import { firstValueFrom, Observable } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-card-list',
   standalone: true,
   templateUrl: './card-list.component.html',
   styleUrls: ['./card-list.component.scss'],
-  imports: [CardItemComponent, CardFilterComponent, IonInfiniteScroll, IonInfiniteScrollContent],
+  imports: [CardFilterComponent, CardItemComponent,IonInfiniteScroll,IonInfiniteScrollContent]
 })
 
 export class CardListComponent implements OnInit {
   vehicleList: VehicleModel[] = [];
-  filteredVehicleList: VehicleModel[] = [];
-  selectedFields: SelectedFields = {} as SelectedFields;
+  searchQuery = '';
   loading = false;
   hasMoreData = true;
 
-  constructor(private service: VehicleService) { }
+  constructor(private service: VehicleService,private alertService: ToastrService) { }
 
   ngOnInit() {
     this.loadPaginatedData();
   }
 
   loadPaginatedData(event?: any) {
-    if (this.loading || !this.hasMoreData) {
+    if (this.loading || (!this.hasMoreData && !this.searchQuery)) {
       if (event) event.target.complete();
       return;
     }
   
-    this.loading = true;
-  
-    this.service.getPaginatedItems().subscribe(
-      (rows) => {
-        if (rows.length < 4) this.hasMoreData = false; // Adjusted for the new page size
-        this.vehicleList = [...this.vehicleList, ...rows];
-        this.filterVehicles();
+    if (this.searchQuery) {
+      this.service.getFilteredItems(this.searchQuery).then(items => {
+        this.vehicleList = [...items];
+        this.hasMoreData = false;  
+      }).catch(error => this.alertService.error(error.message));
+    } else {
+      this.loading = true;
+      firstValueFrom(this.service.getPaginatedItems()).then((rows) => {
+        const newRows = rows.filter(row => !this.vehicleList.includes(row));
+        this.vehicleList = [...this.vehicleList, ...newRows];
+        this.hasMoreData = rows.length >= 4;
         this.loading = false;
         if (event) event.target.complete();
-      },
-      () => {
-        this.loading = false;
-        if (event) event.target.complete();
-      }
-    );
+      }).catch(error => this.alertService.error(error.message));
+    }
   }
 
-  filterVehicles() {
-    this.filteredVehicleList = this.vehicleList.filter(
-      (vehicle) =>
-        (!this.selectedFields.Year || vehicle.Year.toLowerCase() === this.selectedFields.Year.toLowerCase()) &&
-        (!this.selectedFields.Brand || vehicle.Brand.toLowerCase() === this.selectedFields.Brand.toLowerCase()) &&
-        (!this.selectedFields.State || (vehicle.State + "-" + vehicle.City).toLowerCase() === this.selectedFields.State.toLowerCase())
-    );
-  }
-
-  filteredValueChange(filteredValue: SelectedFields) {
-    this.selectedFields = filteredValue;
-    this.resetPagination();
-    this.loadPaginatedData();
-  }
-
-  resetPagination() {
-    this.service.resetPagination();
+  searchValueChanged(query: string) {
+    this.searchQuery = query;
     this.vehicleList = [];
-    this.filteredVehicleList = [];
     this.hasMoreData = true;
+    this.loadPaginatedData();
   }
 
   onIonInfinite(event: any) {

@@ -1,31 +1,17 @@
-<div class="d-flex justify-content-center">
-  <ion-item lines="full">
-    <ion-select class="fw-bolder font-small" [label]="carYear"  [(ngModel)]="selectedFields.Year"
-      (ionChange)="onFilterChange()">
-      <ion-select-option value="">{{selectAll}}</ion-select-option>
-      @for (item of uniqueYears; track $index) {
-      <ion-select-option [value]="item">{{item}}</ion-select-option>
-      }
-    </ion-select>
+<div class="d-flex justify-content-center align-items-center">
+  <ion-item class="w-100" lines="none">
+    <ion-searchbar [(ngModel)]="selectedFields.searchText" (ionInput)="onFilterChange()"
+      placeholder="Search vehicles (e.g., BMW 2015)" debounce="1000">
+    </ion-searchbar>
   </ion-item>
-  
-  <ion-item lines="full">
-    <ion-select class="fw-bolder font-small" [label]="carMark" [(ngModel)]="selectedFields.Brand"
-      (ionChange)="onFilterChange()">
-      <ion-select-option value="">{{selectAll}}</ion-select-option>
-      @for (item of uniqueBrands; track $index) {
-      <ion-select-option [value]="item">{{item}}</ion-select-option>
-      }
-    </ion-select>
-  </ion-item>
-  <ion-item lines="full">
-    <!-- <ion-label class="fw-bolder font-small w-100" color="medium">NEWORK-NJ</ion-label> -->
-    <ion-select class="fw-bolder font-small" [label]="carState" [(ngModel)]="selectedFields.State"
+  <!-- <ion-item lines="none">
+    <ion-select class="fw-bolder" style="font-size: x-small;" [(ngModel)]="selectedFields.State"
       (ionChange)="onFilterChange()">
       <ion-select-option value="">{{selectAll}}</ion-select-option>
       @for (item of uniqueState; track $index) {
       <ion-select-option [value]="item">{{item}}</ion-select-option>
       }
     </ion-select>
-  </ion-item>
+
+  </ion-item> -->
 </div>
