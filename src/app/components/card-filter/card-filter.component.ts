@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonItem, IonSelect, IonSelectOption, IonSearchbar } from '@ionic/angular/standalone';
+import { IonItem, IonSearchbar } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
 import { C_SELECT_ALL_STATE } from 'src/app/shared/app-constats';
 import { UniqueRecordsStateCityService } from 'src/app/shared/services/unique-records-state-city.service';
-import { VehicleService } from 'src/app/shared/services/vehicle.service';
 
 export interface SelectedFields {
   searchText: string,
@@ -18,8 +17,6 @@ export interface SelectedFields {
   styleUrls: ['./card-filter.component.scss'],
   imports: [
     IonItem,
-    IonSelect,
-    IonSelectOption,
     FormsModule,
     IonSearchbar
   ]
@@ -32,7 +29,7 @@ export class CardFilterComponent implements OnInit, OnDestroy {
 
   uniqueState: string[] = []
 
-  selectedFields: SelectedFields = { searchText: "",  State: "" }
+  selectedFields: SelectedFields = { searchText: "", State: "" }
 
   valueChange = output<string>();
 

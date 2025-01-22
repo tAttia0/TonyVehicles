@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 
 declare var bootstrap: any; // Ensure Bootstrap is available globally
