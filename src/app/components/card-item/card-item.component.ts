@@ -5,8 +5,8 @@ import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle
 import { CardItemBoxComponent } from '../card-item-box/card-item-box.component';
 import { ImageSliderComponent } from "../image-slider/image-slider.component";
 import { Router } from '@angular/router';
-import { detailRouteName } from 'src/app/shared/app-router-name';
-import { C_DETAILS } from 'src/app/shared/app-constats';
+import { detailRouteName } from 'src/app/shared/app-constats/app-router-name';
+import { C_DETAILS } from 'src/app/shared/app-constats/app-constats';
 
 @Component({
   selector: 'app-card-item',

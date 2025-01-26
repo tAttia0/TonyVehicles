@@ -1,6 +1,7 @@
 import { Component, output } from '@angular/core';
 import { IonButton, IonIcon } from '@ionic/angular/standalone';
-import { C_UPLOAD_PHOTOS } from 'src/app/shared/app-constats';
+import { C_UPLOAD_PHOTOS } from 'src/app/shared/app-constats/app-constats';
+import { SVG_CLOUD_UPLOAD } from 'src/app/shared/app-constats/app-svg';
 
 @Component({
   selector: 'app-upload-image',
@@ -14,7 +15,7 @@ import { C_UPLOAD_PHOTOS } from 'src/app/shared/app-constats';
 export class UploadImageComponent {
   UploadPhotos = C_UPLOAD_PHOTOS
   valueChange = output<File[]>();
-
+  SvgCloudUpload = SVG_CLOUD_UPLOAD
 
 
   onFileChange(arg0: any) {

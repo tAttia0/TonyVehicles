@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonItem, IonSearchbar } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
-import { C_SELECT_ALL_STATE } from 'src/app/shared/app-constats';
+import { C_SELECT_ALL_STATE } from 'src/app/shared/app-constats/app-constats';
 import { UniqueRecordsStateCityService } from 'src/app/shared/services/unique-records-state-city.service';
 
 export interface SelectedFields {

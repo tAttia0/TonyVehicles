@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonIcon, IonInput, IonItem, IonSelect, IonSelectOption } from '@ionic/angular/standalone';
+import { SVG_DOWNLOAD } from 'src/app/shared/app-constats/app-svg';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { D_STATE_CITY } from 'src/assets/data/states-cities';
 import { D_VEHICLE_DOORS } from 'src/assets/data/vehicle-doors';
@@ -31,6 +32,7 @@ export class VehicleFiledsComponent {
   StateList = D_STATE_CITY
   VehicleDoors = D_VEHICLE_DOORS
 
+  SvgDownload = SVG_DOWNLOAD
   CityList: string[] = []
 
 
@@ -44,7 +46,7 @@ export class VehicleFiledsComponent {
   }
 
   onChange(ev?: any) {
-    if (ev && ev.target && ev.target.label) {      
+    if (ev && ev.target && ev.target.label) {
 
       if (ev.target.label == this.vehicleFields.State) this.setCityListOptions(ev.target.value)
 

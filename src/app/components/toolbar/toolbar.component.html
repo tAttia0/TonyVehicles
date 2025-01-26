@@ -5,7 +5,15 @@
       <a class="text-decoration-none" [href] ="'tel:' + TonyNo">{{TonyName + " " + TonyNo}}</a>
     </ion-label>
     <ion-button class="fw-bolder font-small" color="primary" fill="solid" size="small"
-      (click)="callBackClick()">{{CallBack}}</ion-button>
+      (click)="callBackClick()">
+      <span class="d-none d-sm-block">{{CallBack}}</span>
+      <ion-icon slot="start" [src]="SvgCallback"></ion-icon>
+    </ion-button>
+    <ion-button class="fw-bolder font-small" color="primary" fill="solid" size="small"
+      (click)="SignInClick()">
+      <span class="d-none d-sm-block">{{SignIn}}</span>
+      <ion-icon slot="start" [src]="SvgSignin"></ion-icon>
+    </ion-button>
       <!-- <ion-button class="fw-bolder font-small" color="primary" fill="solid" size="small"
       (click)="carEditClick()">{{Edit}}</ion-button> -->
   </ion-buttons>
