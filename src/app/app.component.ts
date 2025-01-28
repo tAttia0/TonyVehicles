@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
-import { C_APP_NAME } from './shared/app-constats/app-constats';
 
 @Component({
   selector: 'app-root',
@@ -9,8 +9,10 @@ import { C_APP_NAME } from './shared/app-constats/app-constats';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
-  
-  constructor() {
-    document.title = C_APP_NAME
-  }
+
+  constructor(private meta: Meta) { }
+
+  // constructor() {
+  //   // document.title = C_APP_NAME
+  // }
 }
