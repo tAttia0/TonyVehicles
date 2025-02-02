@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { firstValueFrom, Observable } from 'rxjs';
+import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { N_UniqueRecordsStateCityTable } from '../db-models/unique-record-model';
 import { N_VehicleTable, VehicleModel } from '../db-models/Vehicle-model';
 import { BaseService } from './base.service';
@@ -11,7 +11,6 @@ export class VehicleService extends BaseService<VehicleModel> {
 
   override dbPath = N_VehicleTable
   override tableRef = this.db.list<VehicleModel>(this.dbPath)
-
 
   override addItem(id: string, item: VehicleModel): Promise<void> {
     item.SearchIndex = this.generateSearchIndex(item)

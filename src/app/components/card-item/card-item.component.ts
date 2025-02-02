@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, input, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Router } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonCardTitle } from '@ionic/angular/standalone';
+import { C_DELETE, C_DETAILS, C_EDIT } from 'src/app/shared/app-constats/app-constats';
+import { detailRouteName, vehicleEditRouteName } from 'src/app/shared/app-constats/app-router-name';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { CardItemBoxComponent } from '../card-item-box/card-item-box.component';
 import { ImageSliderComponent } from "../image-slider/image-slider.component";
-import { Router } from '@angular/router';
-import { detailRouteName } from 'src/app/shared/app-constats/app-router-name';
-import { C_DETAILS } from 'src/app/shared/app-constats/app-constats';
 
 @Component({
   selector: 'app-card-item',
@@ -20,11 +21,15 @@ export class CardItemComponent implements OnChanges {
 
   vehicleFields = E_VEHICLE_FIELDS
   C_Details = C_DETAILS
+  C_Edit = C_EDIT
+  C_Delete = C_DELETE
+
   @Input({ required: true }) vehicle: VehicleModel = {} as VehicleModel;
+  @Input({required: true}) canWrite = false
+  
   mergedImages: string[] = [];
 
-  constructor(private router: Router) {}
-
+  constructor(private router: Router) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['vehicle']) {
@@ -37,6 +42,11 @@ export class CardItemComponent implements OnChanges {
 
   onDetailsCLick(stockNo: string) {
     this.router.navigate(["/" + detailRouteName, stockNo]);
+
+  }
+
+  onEditCLick(stockNo: string) {
+    this.router.navigate(["/" + vehicleEditRouteName, stockNo]);
 
   }
 }

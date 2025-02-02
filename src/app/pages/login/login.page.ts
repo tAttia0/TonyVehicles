@@ -1,12 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
 import { FacebookAuthProvider, GoogleAuthProvider, TwitterAuthProvider } from 'firebase/auth';
-import { C_APPLE, C_FACEBOOK, C_GOOGLE, C_SIGN_IN, C_SIGN_UP, C_TWITTER } from 'src/app/shared/app-constats/app-constats';
-import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
+import { ToastrService } from 'ngx-toastr';
+import { C_APPLE, C_FACEBOOK, C_GOOGLE, C_HOME, C_SIGN_IN, C_SIGN_UP, C_TWITTER } from 'src/app/shared/app-constats/app-constats';
+import { homeRouteName } from 'src/app/shared/app-constats/app-router-name';
 import { SVG_APPLE, SVG_FACEBOOK, SVG_GOOGLE, SVG_HOME, SVG_TWITTER } from 'src/app/shared/app-constats/app-svg';
+import { LoginStateService } from 'src/app/shared/services/login-state.service';
+import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 
 
 @Component({
@@ -35,6 +38,7 @@ export class LoginPage implements OnInit {
   Facebook = C_FACEBOOK
   Twitter = C_TWITTER
   Apple = C_APPLE
+  Home = C_HOME
 
   SvgGoogle = SVG_GOOGLE
   SvgFacebook = SVG_FACEBOOK
@@ -42,23 +46,30 @@ export class LoginPage implements OnInit {
   SvgApple = SVG_APPLE
   SvgHome = SVG_HOME
 
-  constructor(private afAuth: AngularFireAuth) { }
+  constructor(private router: Router, private alertService: ToastrService, private loginStateService: LoginStateService) { }
 
   async ngOnInit() { }
 
-  async loginWithGoogle() {
+  async loginWithGoogle(): Promise<void> {
     const provider = new GoogleAuthProvider();
-    await this.afAuth.signInWithPopup(provider);
+    provider.setCustomParameters({
+      prompt: 'select_account',
+    });
+    await this.loginStateService.loginWithProvider(provider);
+
   }
 
   async loginWithFacebook() {
     const provider = new FacebookAuthProvider();
-    await this.afAuth.signInWithPopup(provider);
+    provider.setCustomParameters({
+      display: 'popup',
+    });
+    await this.loginStateService.loginWithProvider(provider);
   }
 
   async loginWithTwitter() {
     const provider = new TwitterAuthProvider();
-    await this.afAuth.signInWithPopup(provider);
+    await this.loginStateService.loginWithProvider(provider);
   }
 
   async loginWithApple() {
@@ -67,4 +78,7 @@ export class LoginPage implements OnInit {
     // For more information, see the Firebase documentation
   }
 
+  goHomeClick() {
+    this.router.navigate([homeRouteName])
+  }
 }

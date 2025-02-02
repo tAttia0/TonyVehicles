@@ -16,8 +16,7 @@
     </ion-segment>
 
     <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs[0].desc">
-      <app-vehicle-fileds #vehicleFields [(value)]="vehicle"
-        (getvehicleClick)="getvehicleClick($event)"></app-vehicle-fileds>
+      <app-vehicle-fileds [StockNo]="StockNo" (valueChange)="getvehicleClick($event)"></app-vehicle-fileds>
     </div>
 
     <div class="border border-2 rounded m-1 p-2" [hidden]="selectedSegment.value != CarTabs[1].desc">
@@ -35,8 +34,9 @@
     </div>
 
     <div class="text-end p-3">
-      <ion-button (click)="onSaveClick()">{{Save}}</ion-button>
+      <ion-button color="success" (click)="onSaveClick()">{{Save}}</ion-button>
       <!-- <ion-button (click)="onTempClick()">Temp</ion-button> -->
+      <ion-button (click)="onHomeClick()">{{Home}}</ion-button>
     </div>
 
   </div>

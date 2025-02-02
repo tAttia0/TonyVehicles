@@ -10,6 +10,8 @@ export const ERR_INVALID_YEAR_2 = "Year must be between 1970 and " + new Date().
 export const ERR_INVALID_VIN = "the VIN number is invalid."
 export const ERR_VEHICLE_ERROR_OCCURRED = "Error occurred while adding the vehicle."
 export const ERR_VEHICLE_NOT_FOUND = "No vehicle found."
+export const ERR_AUTH = "Authentication failed: User not found."
 
 
 export const MSG_VEHICLE_ADDED = "vehicle added successfully."
+export const MSG_LOGIN_SUCCESS = "Login successful!"

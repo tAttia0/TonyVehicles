@@ -1,8 +1,9 @@
-import { Component, input, output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonIcon, IonInput, IonItem, IonSelect, IonSelectOption } from '@ionic/angular/standalone';
 import { SVG_DOWNLOAD } from 'src/app/shared/app-constats/app-svg';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { D_STATE_CITY } from 'src/assets/data/states-cities';
 import { D_VEHICLE_DOORS } from 'src/assets/data/vehicle-doors';
 import { D_VEHICLE_DRIVET } from 'src/assets/data/vehicle-drivetrain';
@@ -21,7 +22,9 @@ import { D_VEHICLE_TRANSMISSION } from 'src/assets/data/vehicle-transmission';
   ]
 })
 
-export class VehicleFiledsComponent {
+export class VehicleFiledsComponent implements OnChanges {
+
+  constructor(private service: VehicleService) { }
 
   vehicleFields = E_VEHICLE_FIELDS
   vehicle: VehicleModel = {} as VehicleModel
@@ -36,31 +39,34 @@ export class VehicleFiledsComponent {
   CityList: string[] = []
 
 
-  value = input<VehicleModel>();
-  valueChange = output<VehicleModel>();
-  getvehicleClick = output<string>();
+  @Input() StockNo: string = "";
 
+  @Output() valueChange = new EventEmitter<VehicleModel>();
 
-  onGetvehicle(stockNo: string) {
-    this.getvehicleClick.emit(stockNo)
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['StockNo'] && changes['StockNo'].currentValue) {
+      this.getvehicle(changes['StockNo'].currentValue);
+    }
+  }
+
+  getvehicle(StockNo: string) {
+    this.service.getItem(StockNo).subscribe(vehicle => {
+      Object.assign(this.vehicle, vehicle);
+      this.setCityListOptions(this.vehicle.State)
+      this.valueChange.emit(this.vehicle)
+    })
   }
 
   onChange(ev?: any) {
     if (ev && ev.target && ev.target.label) {
-
       if (ev.target.label == this.vehicleFields.State) this.setCityListOptions(ev.target.value)
-
     }
 
     this.valueChange.emit(this.vehicle)
   }
 
-
   setCityListOptions(State: string) {
     this.CityList = [...(this.StateList.find(x => x.State === State)?.Cities ?? [])];
   }
 
-  setListOptions(): void {
-    this.setCityListOptions(this.vehicle.State)
-  }
 }

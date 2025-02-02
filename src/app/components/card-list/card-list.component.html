@@ -2,7 +2,7 @@
 
 <div class="row row-cols-1 row-cols-sm-2">
     @for (item of vehicleList; track $index) {
-    <app-card-item class="col" [vehicle]="item"></app-card-item>
+    <app-card-item class="col" [vehicle]="item" [canWrite]="canWrite"></app-card-item>
     }
 </div>
 

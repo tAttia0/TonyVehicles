@@ -33,7 +33,7 @@ export class BaseService<tableModel> {
     ));
   }
 
-  getItem(id: string) {
+  getItem(id: string):Observable<tableModel | null> {
     return this.db.object<tableModel>(this.dbPath + "/" + id).valueChanges()
   }
 
@@ -57,4 +57,13 @@ export class BaseService<tableModel> {
     this.infiniteScrollService.resetPagination();
   }
 
+  async hasWritePermission(): Promise<boolean> {
+    try {
+      await this.tableRef.set("temp",{} as tableModel);
+      await this.tableRef.remove("temp");
+      return true;
+    } catch (error: any) {
+      return false;
+    }
+  }
 }

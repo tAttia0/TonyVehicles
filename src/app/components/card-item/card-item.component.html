@@ -27,7 +27,19 @@
       <app-card-item-box class="col" [title]="vehicleFields.Price" [value]="vehicle.Price"></app-card-item-box>
     </div>
     <div class="row">
-      <ion-button size="small" expand="block" (click) = "onDetailsCLick(vehicle.StockNo)">{{C_Details}}</ion-button>
+      <div class="col">
+        <ion-button size="small" expand="block" (click)="onDetailsCLick(vehicle.StockNo)">{{C_Details}}</ion-button>
+      </div>
+      @if(canWrite){
+      <div class="col">
+        <ion-button size="small" expand="block" color="success"
+          (click)="onEditCLick(vehicle.StockNo)">{{C_Edit}}</ion-button>
+      </div>
+      <!-- <div class="col">
+        <ion-button size="small" expand="block" color="danger"
+          (click)="onDetailsCLick(vehicle.StockNo)">{{C_Delete}}</ion-button>
+      </div> -->
+      }
     </div>
   </ion-card-content>
 </ion-card>

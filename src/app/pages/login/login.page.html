@@ -6,7 +6,7 @@
   <div class="row mt-5">
     <div class="offset-1 col-10 offset-md-3 col-md-6">
       <ion-card>
-        <ion-card-header class="text-center border-bottom border-2">
+        <ion-card-header  color="light" class="text-center">
           <ion-card-title>{{SignIn}}</ion-card-title>
         </ion-card-header>
         <ion-card-content class="p-3">
@@ -32,9 +32,9 @@
   </div>
   <div class="row">
     <div class="offset-2 col-8 offset-md-4 col-md-4">
-      <ion-button (click)="loginWithApple()" expand="block">
+      <ion-button (click)="goHomeClick()" expand="block">
         <ion-icon slot="start" [src]="SvgHome"></ion-icon>
-        return to home
+        {{Home}}
       </ion-button>
     </div>
   </div>

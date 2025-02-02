@@ -1,11 +1,14 @@
 import { CommonModule, formatDate } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { IonButton, IonContent, IonHeader, IonIcon, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
 import { ToastrService } from 'ngx-toastr';
 import { C_ALERT_CONFIG, C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
-import { C_CAR_TABS, C_SAVE } from 'src/app/shared/app-constats/app-constats';
+import { C_CAR_TABS, C_HOME, C_SAVE } from 'src/app/shared/app-constats/app-constats';
 import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_NOT_FOUND, MSG_VEHICLE_ADDED } from 'src/app/shared/app-constats/app-message';
+import { homeRouteName, idRouteExtName } from 'src/app/shared/app-constats/app-router-name';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { DatabaseMigrationService } from 'src/app/shared/services/database-migration.service';
 import { FileService } from 'src/app/shared/services/file-service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { VinValidator } from 'src/app/shared/vin-validator';
@@ -13,7 +16,6 @@ import { ImageSliderComponent } from "../../components/image-slider/image-slider
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { UploadImageComponent } from "./components/upload-image/upload-image.component";
 import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-fileds.component';
-import { DatabaseMigrationService } from 'src/app/shared/services/database-migration.service';
 
 @Component({
   selector: 'app-vehicle-edit',
@@ -23,20 +25,28 @@ import { DatabaseMigrationService } from 'src/app/shared/services/database-migra
   imports: [IonButton, IonLabel, IonSegmentButton, IonSegment, IonContent, IonIcon,
     IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent, UploadImageComponent]
 })
-export class VehicleEditPage {
+export class VehicleEditPage implements OnInit {
 
   CarTabs = [...C_CAR_TABS.slice(0, C_CAR_TABS.length - 2)]
   Save = C_SAVE
+  Home = C_HOME
+
+  vehicle: VehicleModel = {} as VehicleModel
   ExteriorImages: File[] | string[] = []
   InteriorImages: File[] | string[] = []
 
-  @ViewChild('vehicleFields') vehicleFiledsComponent!: VehicleFiledsComponent;
-  vehicle: VehicleModel = {} as VehicleModel
+  StockNo: string = ""
 
-  constructor(private storageService: FileService, 
-    private service: VehicleService, 
+  constructor(private route: ActivatedRoute,
+    private router: Router,
+    private fileService: FileService,
+    private service: VehicleService,
     private databaseMigrationService: DatabaseMigrationService,
     private alertService: ToastrService) { }
+
+  ngOnInit() {
+    this.StockNo = this.route.snapshot.paramMap.get(idRouteExtName) ?? "";
+  }
 
   validFields(): boolean {
     if (!this.ExteriorImages || this.ExteriorImages.length == 0) {
@@ -54,7 +64,7 @@ export class VehicleEditPage {
     Object.keys(E_VEHICLE_FIELDS).forEach((element) => {
       const value = this.vehicle[element as keyof VehicleModel];
 
-      if (!(element == "OfficialTrailer" || element == "SafetyTest"))
+      if (!(element == "OfficialTrailer" || element == "SafetyTestVideo" || element == "SafetyRate"))
         if (value === undefined || value === null || value.toString().trim() === "") {
           invalidFields.push(element);
         }
@@ -85,23 +95,18 @@ export class VehicleEditPage {
     return true;
   }
 
-  getvehicleClick(StockNo: string) {
+  getvehicleClick(vehicle: VehicleModel) {
+    this.vehicle = {} as VehicleModel
+    this.ExteriorImages = []
+    this.InteriorImages = []
+    if (!vehicle) {
+      this.alertService.error(ERR_VEHICLE_NOT_FOUND, "", C_ALERT_CONFIG)
+      return
+    }
 
-    this.service.getItem(StockNo).subscribe(vehicle => {
-      Object.assign(this.vehicle, {});
-      this.ExteriorImages = []
-      this.InteriorImages = []
-      if (!vehicle) {
-        this.alertService.error(ERR_VEHICLE_NOT_FOUND, "", C_ALERT_CONFIG)
-        return
-      }
-      Object.assign(this.vehicle, vehicle);
-      this.ExteriorImages = this.vehicle?.ExteriorImages ? [...this.vehicle.ExteriorImages] : [];
-      this.InteriorImages = this.vehicle?.InteriorImages ? [...this.vehicle.InteriorImages] : [];
-
-      this.vehicleFiledsComponent.setListOptions()
-    })
-
+    Object.assign(this.vehicle, vehicle)
+    this.ExteriorImages = vehicle?.ExteriorImages ? [...vehicle.ExteriorImages] : [];
+    this.InteriorImages = vehicle?.InteriorImages ? [...vehicle.InteriorImages] : [];
   }
 
   async onSaveClick() {
@@ -114,10 +119,10 @@ export class VehicleEditPage {
       const StoragePath = C_VEHICLE_STORAGE_PATH + this.vehicle.StockNo + "/"
 
       if (this.isFileArray(this.ExteriorImages))
-        exteriorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_EXTERIOR_STORAGE_PATH, this.ExteriorImages as File[]);
+        exteriorDownloadURLs = await this.fileService.uploadFiles(StoragePath + C_VEHICLE_EXTERIOR_STORAGE_PATH, this.ExteriorImages as File[]);
 
       if (this.isFileArray(this.InteriorImages))
-        interiorDownloadURLs = await this.storageService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages as File[]);
+        interiorDownloadURLs = await this.fileService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages as File[]);
 
       this.vehicle.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
       // Add record with the array of image URLs
@@ -133,14 +138,18 @@ export class VehicleEditPage {
       this.alertService.error(error, "", C_ALERT_CONFIG)
 
       // Rollback: Delete all uploaded files if something goes wrong
-      await this.storageService.deleteFiles(exteriorDownloadURLs);
-      await this.storageService.deleteFiles(interiorDownloadURLs);
+      await this.fileService.deleteFiles(exteriorDownloadURLs);
+      await this.fileService.deleteFiles(interiorDownloadURLs);
     }
   }
 
   isFileArray(ImageFiles: any): boolean {
     return Array.isArray(ImageFiles) && ImageFiles.every((item) => item instanceof File);
 
+  }
+
+  onHomeClick() {
+    this.router.navigate(["/" + homeRouteName]);
   }
 
   // onTempClick() {

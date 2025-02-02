@@ -3,7 +3,7 @@
     <ion-input [label]="vehicleFields.StockNo" labelPlacement="stacked" [(ngModel)]="vehicle.StockNo"
     (ionInput)="onChange()">
   </ion-input>
-  <ion-button size="larg" fill="clear" (click)="onGetvehicle(vehicle.StockNo)">
+  <ion-button size="larg" fill="clear" (click)="getvehicle(vehicle.StockNo)">
     <ion-icon slot="icon-only" [src]="SvgDownload"></ion-icon>
   </ion-button>
   

@@ -1,13 +1,12 @@
 import { Routes } from '@angular/router';
-import { 
-  blankRouteName, 
-  callbackRouteName, 
-  detailRouteName, 
-  homeRouteName, 
-  idRouteExtName, 
-  idRouteExtSeperator, 
-  LoginRouteName, 
-  vehicleEditRouteName 
+import {
+  callbackRouteName,
+  detailRouteName,
+  homeRouteName,
+  idRouteExtName,
+  idRouteExtSeperator,
+  LoginRouteName,
+  vehicleEditRouteName
 } from './shared/app-constats/app-router-name';
 import { AuthGuardService } from './shared/services/auth-guard.service';
 
@@ -32,10 +31,16 @@ export const routes: Routes = [
   {
     path: vehicleEditRouteName,
     loadComponent: () => import('./pages/vehicle-edit/vehicle-edit.page').then((m) => m.VehicleEditPage),
-    // canActivate: [AuthGuardService]
+    canActivate: [AuthGuardService]
+  },
+  {
+    path: `${vehicleEditRouteName}${idRouteExtSeperator}${idRouteExtName}`,
+    loadComponent: () => import('./pages/vehicle-edit/vehicle-edit.page').then((m) => m.VehicleEditPage),
+    canActivate: [AuthGuardService]
   },
   {
     path: LoginRouteName,
-    loadComponent: () => import('./pages/login/login.page').then( m => m.LoginPage)
+    loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage)
   },
+  { path: '**', redirectTo: homeRouteName }
 ];
