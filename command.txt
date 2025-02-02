@@ -1,5 +1,8 @@
 ionic serve
 
 npm install -g firebase-tools
+
+firebase login
+
 ionic build --prod
 firebase deploy
