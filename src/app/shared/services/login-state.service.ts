@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { Router } from '@angular/router';
 import { AuthProvider } from 'firebase/auth';
-import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { ERR_AUTH, MSG_LOGIN_SUCCESS } from '../app-constats/app-message';
 import { homeRouteName, LoginRouteName } from '../app-constats/app-router-name';
+import { AlertService } from './alert.service';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +16,7 @@ export class LoginStateService {
   private loginStateInitialized = false;
   private loginStateInitializedPromise: Promise<void>;
 
-  constructor(private afAuth: AngularFireAuth, private router: Router, private alertService: ToastrService) {
+  constructor(private afAuth: AngularFireAuth, private router: Router, private alertService: AlertService) {
     this.loginStateInitializedPromise = this.initLoginState();
   }
 
@@ -40,20 +40,20 @@ export class LoginStateService {
   }
 
   async loginWithProvider(provider: AuthProvider): Promise<void> {
-    try {      
+    try {
       const result = await this.afAuth.signInWithPopup(provider);
       if (result.user) {
         const token = await result.user.getIdTokenResult();
         this.setLoggedIn(true);
-        this.alertService.success(MSG_LOGIN_SUCCESS)
+        this.alertService.toastSuccess(MSG_LOGIN_SUCCESS)
         this.router.navigate([homeRouteName]);
       } else {
         this.setLoggedIn(false);
-        this.alertService.success(ERR_AUTH)
+        this.alertService.toastSuccess(ERR_AUTH)
       }
     } catch (error: any) {
       this.setLoggedIn(false);
-      this.alertService.error(error.message);
+      this.alertService.toastError(error.message);
     }
   }
 
@@ -63,5 +63,5 @@ export class LoginStateService {
       this.router.navigate([LoginRouteName]);
     });
   }
-  
+
 }

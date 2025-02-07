@@ -3,12 +3,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonButton, IonContent, IonHeader, IonIcon, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
-import { ToastrService } from 'ngx-toastr';
-import { C_ALERT_CONFIG } from 'src/app/shared/app-config';
 import { C_CAR_TABS, C_HOME } from 'src/app/shared/app-constats/app-constats';
 import { ERR_VEHICLE_NOT_FOUND } from 'src/app/shared/app-constats/app-message';
 import { homeRouteName, idRouteExtName } from 'src/app/shared/app-constats/app-router-name';
 import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { AlertService } from 'src/app/shared/services/alert.service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { ImageSliderComponent } from "../../components/image-slider/image-slider.component";
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
@@ -37,7 +36,7 @@ export class VehicleDetailsPage implements OnInit {
   ExteriorImages: File[] | string[] = []
   InteriorImages: File[] | string[] = []
 
-  constructor(private route: ActivatedRoute, private router: Router, private service: VehicleService, private alertService: ToastrService) { }
+  constructor(private route: ActivatedRoute, private router: Router, private service: VehicleService, private alertService: AlertService) { }
 
   ngOnInit() {
     const StockNo = this.route.snapshot.paramMap.get(idRouteExtName) ?? "";
@@ -51,7 +50,7 @@ export class VehicleDetailsPage implements OnInit {
       this.ExteriorImages = []
       this.InteriorImages = []
       if (!vehicle) {
-        this.alertService.error(ERR_VEHICLE_NOT_FOUND, "", C_ALERT_CONFIG)
+        this.alertService.toastError(ERR_VEHICLE_NOT_FOUND)
         return
       }
       Object.assign(this.vehicle, vehicle);

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, input, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonCardTitle } from '@ionic/angular/standalone';
 import { C_DELETE, C_DETAILS, C_EDIT } from 'src/app/shared/app-constats/app-constats';
@@ -25,11 +25,11 @@ export class CardItemComponent implements OnChanges {
   C_Delete = C_DELETE
 
   @Input({ required: true }) vehicle: VehicleModel = {} as VehicleModel;
-  @Input({required: true}) canWrite = false
-  
+  @Input({ required: true }) canWrite = false
+
   mergedImages: string[] = [];
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private service: VehicleService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['vehicle']) {
@@ -42,7 +42,9 @@ export class CardItemComponent implements OnChanges {
 
   onDetailsCLick(stockNo: string) {
     this.router.navigate(["/" + detailRouteName, stockNo]);
-
+  }
+  onDeleteCLick(stockNo: string) {
+    this.service.deleteItem(stockNo)
   }
 
   onEditCLick(stockNo: string) {

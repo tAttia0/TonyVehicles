@@ -24,7 +24,7 @@
 
       <app-card-item-box class="col" [title]="vehicleFields.Drivetrain"
         [value]="vehicle.Drivetrain"></app-card-item-box>
-      <app-card-item-box class="col" [title]="vehicleFields.Price" [value]="vehicle.Price"></app-card-item-box>
+      <app-card-item-box class="col" [title]="vehicleFields.Price" value="$  {{vehicle.Price | number:'1.0'}}"></app-card-item-box>
     </div>
     <div class="row">
       <div class="col">
@@ -35,10 +35,10 @@
         <ion-button size="small" expand="block" color="success"
           (click)="onEditCLick(vehicle.StockNo)">{{C_Edit}}</ion-button>
       </div>
-      <!-- <div class="col">
+      <div class="col">
         <ion-button size="small" expand="block" color="danger"
-          (click)="onDetailsCLick(vehicle.StockNo)">{{C_Delete}}</ion-button>
-      </div> -->
+          (click)="onDeleteCLick(vehicle.StockNo)">{{C_Delete}}</ion-button>
+      </div>
       }
     </div>
   </ion-card-content>

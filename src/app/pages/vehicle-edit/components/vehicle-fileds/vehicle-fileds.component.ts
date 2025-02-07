@@ -1,8 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonIcon, IonInput, IonItem, IonSelect, IonSelectOption } from '@ionic/angular/standalone';
+import { ERR_VEHICLE_NOT_FOUND } from 'src/app/shared/app-constats/app-message';
 import { SVG_DOWNLOAD } from 'src/app/shared/app-constats/app-svg';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { AlertService } from 'src/app/shared/services/alert.service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { D_STATE_CITY } from 'src/assets/data/states-cities';
 import { D_VEHICLE_DOORS } from 'src/assets/data/vehicle-doors';
@@ -24,7 +26,9 @@ import { D_VEHICLE_TRANSMISSION } from 'src/assets/data/vehicle-transmission';
 
 export class VehicleFiledsComponent implements OnChanges {
 
-  constructor(private service: VehicleService) { }
+  constructor(private service: VehicleService,
+    private alertService: AlertService,
+  ) { }
 
   vehicleFields = E_VEHICLE_FIELDS
   vehicle: VehicleModel = {} as VehicleModel
@@ -50,9 +54,15 @@ export class VehicleFiledsComponent implements OnChanges {
   }
 
   getvehicle(StockNo: string) {
+    this.vehicle = {} as VehicleModel
     this.service.getItem(StockNo).subscribe(vehicle => {
-      Object.assign(this.vehicle, vehicle);
-      this.setCityListOptions(this.vehicle.State)
+      if (vehicle) {
+        Object.assign(this.vehicle, vehicle);
+        this.setCityListOptions(this.vehicle.State)
+      }
+      else {
+        this.alertService.toastError(ERR_VEHICLE_NOT_FOUND)
+      }
       this.valueChange.emit(this.vehicle)
     })
   }

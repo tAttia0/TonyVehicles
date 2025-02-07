@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, firstValueFrom } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
+import { C_VEHICLE_STORAGE_PATH } from '../app-config';
 import { N_UniqueRecordsStateCityTable } from '../db-models/unique-record-model';
 import { N_VehicleTable, VehicleModel } from '../db-models/Vehicle-model';
 import { BaseService } from './base.service';
@@ -12,22 +13,24 @@ export class VehicleService extends BaseService<VehicleModel> {
   override dbPath = N_VehicleTable
   override tableRef = this.db.list<VehicleModel>(this.dbPath)
 
-  override addItem(id: string, item: VehicleModel): Promise<void> {
+  override addUpdateItem(id: string, item: VehicleModel): Promise<void> {
     item.SearchIndex = this.generateSearchIndex(item)
-    return super.addItem(id, item).then(() => this.upSetStateCity(item, "upset"))
+    return super.addUpdateItem(id, item).then(() => this.upSetStateCity(item, "upset"))
   }
 
-  override updateItem(id: string, item: VehicleModel): Promise<void> {
-    item.SearchIndex = this.generateSearchIndex(item)
-    return super.updateItem(id, item).then(() => this.upSetStateCity(item, "upset"))
-  }
+  override async deleteItem(id: string): Promise<boolean> {
+    const deleted = await super.deleteItem(id);
+    if (!deleted) return false; // If the item was not deleted, exit the method
 
-  override async deleteItem(id: string): Promise<void> {
     const item = await firstValueFrom(super.getItem(id));
-    return super.deleteItem(id).then(() => {
-      this.upSetStateCity(item, 'delete');
+    return super.deleteItem(id).then(async () => {
+      if (item) {
+        const StoragePath = C_VEHICLE_STORAGE_PATH + id + "/"
+        await this.fileService.deleteFile(StoragePath);
+        this.upSetStateCity(item, 'delete');
+      }
+      return true
     });
-
   }
 
   private generateSearchIndex(vehicle: VehicleModel): string {

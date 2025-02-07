@@ -1,7 +1,10 @@
 import { Injectable } from '@angular/core';
 import { AngularFireDatabase, AngularFireList } from '@angular/fire/compat/database';
-import { firstValueFrom, map, Observable } from 'rxjs';
+import { catchError, firstValueFrom, map, Observable, throwError } from 'rxjs';
+import { MSG_CONFORM_DELTE, MSG_ITEM_ADDED_UPDATED, MSG_ITEM_DELETED } from '../app-constats/app-message';
 import { InfiniteScrollService } from './InfiniteScrollService';
+import { AlertService } from './alert.service';
+import { FileService } from './file-service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,10 +14,18 @@ export class BaseService<tableModel> {
   dbPath = "/"
   tableRef!: AngularFireList<tableModel>;
 
-  constructor(public db: AngularFireDatabase, public infiniteScrollService: InfiniteScrollService<tableModel>) { }
+  constructor(public db: AngularFireDatabase,
+    public infiniteScrollService: InfiniteScrollService<tableModel>,
+    private alertService: AlertService,
+    public fileService: FileService) { }
 
   getAll() {
-    return this.tableRef.valueChanges()
+    return this.tableRef.valueChanges().pipe(
+      catchError((error) => {
+        this.alertService.toastError(error)
+        return throwError(() => error);
+      })
+    )
   }
 
   getFilteredItems(query: string): Promise<tableModel[]> {
@@ -33,20 +44,34 @@ export class BaseService<tableModel> {
     ));
   }
 
-  getItem(id: string):Observable<tableModel | null> {
-    return this.db.object<tableModel>(this.dbPath + "/" + id).valueChanges()
+  getItem(id: string): Observable<tableModel | null> {
+    return this.db.object<tableModel>(this.dbPath + "/" + id).valueChanges().pipe(
+      catchError((error) => {
+        this.alertService.toastError(error)
+        return throwError(() => error);
+      })
+    )
   }
 
-  addItem(id: string, item: tableModel) {
-    return this.tableRef.set(id, item)
+  addUpdateItem(id: string, item: tableModel) {
+    return this.tableRef.set(id, item).then(() => {
+      this.alertService.toastSuccess(MSG_ITEM_ADDED_UPDATED)
+    }).catch((error) => {
+      this.alertService.toastError(error)
+    })
   }
 
-  updateItem(id: string, item: tableModel) {
-    return this.tableRef.update(id, item)
-  }
+  async deleteItem(id: string): Promise<boolean> {
+    const confirmed = await this.alertService.confirmAlert(MSG_CONFORM_DELTE);
+    if (!confirmed) return false
 
-  deleteItem(id: string) {
-    return this.tableRef.remove(id)
+    return this.tableRef.remove(id).then(() => {
+      this.alertService.toastSuccess(MSG_ITEM_DELETED)
+      return true
+    }).catch((error) => {
+      this.alertService.toastError(error)
+      return false
+    })
   }
 
   getPaginatedItems(): Observable<tableModel[]> {
@@ -59,7 +84,7 @@ export class BaseService<tableModel> {
 
   async hasWritePermission(): Promise<boolean> {
     try {
-      await this.tableRef.set("temp",{} as tableModel);
+      await this.tableRef.set("temp", {} as tableModel);
       await this.tableRef.remove("temp");
       return true;
     } catch (error: any) {

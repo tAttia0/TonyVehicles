@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { IonInfiniteScroll, IonInfiniteScrollContent } from '@ionic/angular/standalone';
-import { ToastrService } from 'ngx-toastr';
 import { firstValueFrom, Subscription } from 'rxjs';
 import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
@@ -8,6 +7,7 @@ import { CardFilterComponent } from "../card-filter/card-filter.component";
 import { CardItemComponent } from "../card-item/card-item.component";
 // import { ViewWillEnter } from '@ionic/angular'; // Import the correct lifecycle hook
 import { ActivatedRoute } from '@angular/router';
+import { AlertService } from 'src/app/shared/services/alert.service';
 
 @Component({
   selector: 'app-card-list',
@@ -26,7 +26,7 @@ export class CardListComponent implements OnInit, OnDestroy {
   hasMoreData = true;
   canWrite = false;
 
-  constructor(private service: VehicleService, private alertService: ToastrService, route: ActivatedRoute) {
+  constructor(private service: VehicleService, private alertService: AlertService, route: ActivatedRoute) {
     this.subscription = route.params.subscribe(async params => {
       this.canWrite = await this.service.hasWritePermission();
     });
@@ -51,7 +51,7 @@ export class CardListComponent implements OnInit, OnDestroy {
           return dateB.getTime() - dateA.getTime(); // Sort in descending order
         });
         this.hasMoreData = false;
-      }).catch(error => this.alertService.error(error.message));
+      }).catch(error => this.alertService.toastError(error.message));
     } else {
       this.loading = true;
       firstValueFrom(this.service.getPaginatedItems()).then((rows) => {
@@ -60,7 +60,7 @@ export class CardListComponent implements OnInit, OnDestroy {
         this.hasMoreData = rows.length >= 4;
         this.loading = false;
         if (event) event.target.complete();
-      }).catch(error => this.alertService.error(error.message));
+      }).catch(error => this.alertService.toastError(error.message));
     }
   }
 
@@ -77,5 +77,21 @@ export class CardListComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+
+  removeUnwantedCar() {
+    const carsList = ["263507", "046308", "U20874", "105077", "839564", "055214", "444512", "258319", "U69886", "A62235", "234420", "584305", "346972", "147249", "529716", "73996", "002027", "523845", "575771", "A05444", "547283", "394827", "100433", "806813", "026675"]
+    let count = 0
+    this.service.getAll().subscribe(cars => {
+      cars.forEach(car => {
+        const f = carsList.find((a) => a.toLowerCase() == car.StockNo.toLowerCase())
+        if (f) {
+          // this.service.deleteItem(car.StockNo)
+          console.log(car.StockNo)
+        }
+        if (f) count = count + 1
+      })
+      console.log(count)
+    })
   }
 }

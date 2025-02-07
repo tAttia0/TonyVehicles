@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
 import { FacebookAuthProvider, GoogleAuthProvider, TwitterAuthProvider } from 'firebase/auth';
-import { ToastrService } from 'ngx-toastr';
 import { C_APPLE, C_FACEBOOK, C_GOOGLE, C_HOME, C_SIGN_IN, C_SIGN_UP, C_TWITTER } from 'src/app/shared/app-constats/app-constats';
 import { homeRouteName } from 'src/app/shared/app-constats/app-router-name';
 import { SVG_APPLE, SVG_FACEBOOK, SVG_GOOGLE, SVG_HOME, SVG_TWITTER } from 'src/app/shared/app-constats/app-svg';
@@ -46,7 +45,7 @@ export class LoginPage implements OnInit {
   SvgApple = SVG_APPLE
   SvgHome = SVG_HOME
 
-  constructor(private router: Router, private alertService: ToastrService, private loginStateService: LoginStateService) { }
+  constructor(private router: Router, private loginStateService: LoginStateService) { }
 
   async ngOnInit() { }
 

@@ -8,11 +8,10 @@ import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 //https://www.npmjs.com/package/libphonenumber-js
 import { Router } from '@angular/router';
 import { isValidPhoneNumber, parsePhoneNumberFromString as parsePhoneNumber } from 'libphonenumber-js';
-import { ToastrService } from 'ngx-toastr';
-import { C_ALERT_CONFIG } from 'src/app/shared/app-config';
 import { ERR_ENTER_YOUR_NAME, ERR_PHONE_NUMBER_1, ERR_PHONE_NUMBER_2 } from 'src/app/shared/app-constats/app-message';
 import { homeRouteName } from 'src/app/shared/app-constats/app-router-name';
 import { CallbackModel } from 'src/app/shared/db-models/callback-model';
+import { AlertService } from 'src/app/shared/services/alert.service';
 import { CallbackService } from 'src/app/shared/services/callback.service';
 
 
@@ -36,22 +35,22 @@ export class CallBackPage {
 
   callbackitem: CallbackModel = {} as CallbackModel
 
-  constructor(private service: CallbackService, private router: Router, private alertService: ToastrService) { }
+  constructor(private service: CallbackService, private router: Router, private alertService: AlertService) { }
 
   validFields(): boolean {
 
     if (!this.callbackitem.customerName?.trim()) {
-      this.alertService.error(ERR_ENTER_YOUR_NAME, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_ENTER_YOUR_NAME)
       return false
     }
 
     if (!this.callbackitem.customerPhoneNumber?.trim()) {
-      this.alertService.error(ERR_PHONE_NUMBER_1, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_PHONE_NUMBER_1)
       return false
     }
 
     if (!isValidPhoneNumber(this.callbackitem.customerPhoneNumber, 'US')) {
-      this.alertService.error(ERR_PHONE_NUMBER_2, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_PHONE_NUMBER_2)
       return false
     }
 
@@ -62,7 +61,7 @@ export class CallBackPage {
   onSubmitClick() {
     if (!this.validFields()) return;
     this.callbackitem.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
-    this.service.addItem(this.callbackitem.timeStamp, this.callbackitem)
+    this.service.addUpdateItem(this.callbackitem.timeStamp, this.callbackitem)
 
     this.router.navigate([homeRouteName])
 

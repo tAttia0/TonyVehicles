@@ -1,13 +1,13 @@
-import { CommonModule, formatDate } from '@angular/common';
+import { CommonModule, formatDate, Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonButton, IonContent, IonHeader, IonIcon, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
-import { ToastrService } from 'ngx-toastr';
-import { C_ALERT_CONFIG, C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
-import { C_CAR_TABS, C_HOME, C_SAVE } from 'src/app/shared/app-constats/app-constats';
-import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR, ERR_VEHICLE_NOT_FOUND, MSG_VEHICLE_ADDED } from 'src/app/shared/app-constats/app-message';
-import { homeRouteName, idRouteExtName } from 'src/app/shared/app-constats/app-router-name';
+import { C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
+import { C_CAR_TABS, C_DELETE, C_HOME, C_SAVE } from 'src/app/shared/app-constats/app-constats';
+import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR } from 'src/app/shared/app-constats/app-message';
+import { homeRouteName, idRouteExtName, vehicleEditRouteName } from 'src/app/shared/app-constats/app-router-name';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
+import { AlertService } from 'src/app/shared/services/alert.service';
 import { DatabaseMigrationService } from 'src/app/shared/services/database-migration.service';
 import { FileService } from 'src/app/shared/services/file-service';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
@@ -26,10 +26,10 @@ import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-file
     IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent, UploadImageComponent]
 })
 export class VehicleEditPage implements OnInit {
-
   CarTabs = [...C_CAR_TABS.slice(0, C_CAR_TABS.length - 2)]
   Save = C_SAVE
   Home = C_HOME
+  C_Delete = C_DELETE
 
   vehicle: VehicleModel = {} as VehicleModel
   ExteriorImages: File[] | string[] = []
@@ -42,7 +42,8 @@ export class VehicleEditPage implements OnInit {
     private fileService: FileService,
     private service: VehicleService,
     private databaseMigrationService: DatabaseMigrationService,
-    private alertService: ToastrService) { }
+    private location: Location,
+    private alertService: AlertService) { }
 
   ngOnInit() {
     this.StockNo = this.route.snapshot.paramMap.get(idRouteExtName) ?? "";
@@ -50,12 +51,12 @@ export class VehicleEditPage implements OnInit {
 
   validFields(): boolean {
     if (!this.ExteriorImages || this.ExteriorImages.length == 0) {
-      this.alertService.error(ERR_UPLOAD_EXTERIOR, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_UPLOAD_EXTERIOR)
       return false;
     }
 
     if (!this.InteriorImages || this.InteriorImages.length == 0) {
-      this.alertService.error(ERR_UPLOAD_INTERIOR, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_UPLOAD_INTERIOR)
       return false;
     }
 
@@ -71,38 +72,32 @@ export class VehicleEditPage implements OnInit {
     });
 
     if (invalidFields.length > 0) {
-      this.alertService.error(`${ERR_INVALID_FIELDS} ${invalidFields.join(", ")}`, "", C_ALERT_CONFIG);
+      this.alertService.toastError(`${ERR_INVALID_FIELDS} ${invalidFields.join(", ")}`);
       return false;
     }
 
     const vehicleYear = Number(this.vehicle.Year)
     if (isNaN(vehicleYear)) {
-      this.alertService.error(ERR_INVALID_YEAR_1, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_INVALID_YEAR_1)
       return false;
     }
 
     const currentYear = new Date().getFullYear();
 
     if (this.vehicle.Year && (vehicleYear < 1970 || vehicleYear > currentYear)) {
-      this.alertService.error(ERR_INVALID_YEAR_2, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_INVALID_YEAR_2)
       return false;
     }
 
     if (!VinValidator.isValid(this.vehicle.VIN)) {
-      this.alertService.error(ERR_INVALID_VIN, "", C_ALERT_CONFIG)
+      this.alertService.toastError(ERR_INVALID_VIN)
       return false;
     };
     return true;
   }
 
   getvehicleClick(vehicle: VehicleModel) {
-    this.vehicle = {} as VehicleModel
-    this.ExteriorImages = []
-    this.InteriorImages = []
-    if (!vehicle) {
-      this.alertService.error(ERR_VEHICLE_NOT_FOUND, "", C_ALERT_CONFIG)
-      return
-    }
+    this.location.replaceState(vehicleEditRouteName + (vehicle?.StockNo ? "/" + vehicle.StockNo : ""));
 
     Object.assign(this.vehicle, vehicle)
     this.ExteriorImages = vehicle?.ExteriorImages ? [...vehicle.ExteriorImages] : [];
@@ -126,17 +121,13 @@ export class VehicleEditPage implements OnInit {
 
       this.vehicle.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
       // Add record with the array of image URLs
-      await this.service.addItem(this.vehicle.StockNo, {
+      await this.service.addUpdateItem(this.vehicle.StockNo, {
         ...this.vehicle,
         ExteriorImages: exteriorDownloadURLs.length ? exteriorDownloadURLs : this.vehicle.ExteriorImages,
         InteriorImages: interiorDownloadURLs.length ? interiorDownloadURLs : this.vehicle.InteriorImages,
       });
 
-      this.alertService.success(MSG_VEHICLE_ADDED, "", C_ALERT_CONFIG)
-
-    } catch (error: any) {
-      this.alertService.error(error, "", C_ALERT_CONFIG)
-
+    } catch {
       // Rollback: Delete all uploaded files if something goes wrong
       await this.fileService.deleteFiles(exteriorDownloadURLs);
       await this.fileService.deleteFiles(interiorDownloadURLs);
@@ -150,6 +141,10 @@ export class VehicleEditPage implements OnInit {
 
   onHomeClick() {
     this.router.navigate(["/" + homeRouteName]);
+  }
+
+  onDeleteCLick(stockNo: string) {
+    this.service.deleteItem(stockNo)
   }
 
   // onTempClick() {

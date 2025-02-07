@@ -13,5 +13,7 @@ export const ERR_VEHICLE_NOT_FOUND = "No vehicle found."
 export const ERR_AUTH = "Authentication failed: User not found."
 
 
-export const MSG_VEHICLE_ADDED = "vehicle added successfully."
+export const MSG_ITEM_ADDED_UPDATED = "Item added/updated successfully."
+export const MSG_ITEM_DELETED = "Item deleted successfully."
 export const MSG_LOGIN_SUCCESS = "Login successful!"
+export const MSG_CONFORM_DELTE = "'Are you sure you want to delete this item?'"

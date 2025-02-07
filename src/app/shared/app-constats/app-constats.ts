@@ -18,6 +18,8 @@ export const C_NOTE = "NOTE"
 export const C_PHONE_NUMBER = "PHONE NUMBER"
 export const C_EDIT = "EDIT"
 export const C_DELETE = "DELETE"
+export const C_OK = "OK"
+export const C_CANCEL = "CANCEL"
 
 export const C_SELECT_ALL_STATE = "ALL STATE"
 
