@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFireDatabase, AngularFireList } from '@angular/fire/compat/database';
 import { catchError, firstValueFrom, map, Observable, throwError } from 'rxjs';
-import { MSG_CONFORM_DELTE, MSG_ITEM_ADDED_UPDATED, MSG_ITEM_DELETED } from '../app-constats/app-message';
+import { ERR_ITEM_NOT_FOUND, MSG_CONFORM_DELTE, MSG_ITEM_ADDED_UPDATED, MSG_ITEM_DELETED } from '../app-constats/app-message';
 import { InfiniteScrollService } from './InfiniteScrollService';
 import { AlertService } from './alert.service';
 import { FileService } from './file-service';
@@ -61,16 +61,22 @@ export class BaseService<tableModel> {
     })
   }
 
-  async deleteItem(id: string): Promise<boolean> {
+  async deleteItem(id: string): Promise<tableModel | null > {
     const confirmed = await this.alertService.confirmAlert(MSG_CONFORM_DELTE);
-    if (!confirmed) return false
+    if (!confirmed) return null
+
+    const item = await firstValueFrom(this.getItem(id));
+    if (!item) {
+      this.alertService.toastError(ERR_ITEM_NOT_FOUND)
+      return null
+    }
 
     return this.tableRef.remove(id).then(() => {
       this.alertService.toastSuccess(MSG_ITEM_DELETED)
-      return true
+      return item
     }).catch((error) => {
       this.alertService.toastError(error)
-      return false
+      return null
     })
   }
 

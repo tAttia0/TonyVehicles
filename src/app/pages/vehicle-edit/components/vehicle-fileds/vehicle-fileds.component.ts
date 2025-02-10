@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonButton, IonIcon, IonInput, IonItem, IonSelect, IonSelectOption } from '@ionic/angular/standalone';
-import { ERR_VEHICLE_NOT_FOUND } from 'src/app/shared/app-constats/app-message';
+import { ERR_ITEM_NOT_FOUND } from 'src/app/shared/app-constats/app-message';
 import { SVG_DOWNLOAD } from 'src/app/shared/app-constats/app-svg';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { AlertService } from 'src/app/shared/services/alert.service';
@@ -61,7 +61,7 @@ export class VehicleFiledsComponent implements OnChanges {
         this.setCityListOptions(this.vehicle.State)
       }
       else {
-        this.alertService.toastError(ERR_VEHICLE_NOT_FOUND)
+        this.alertService.toastError(ERR_ITEM_NOT_FOUND)
       }
       this.valueChange.emit(this.vehicle)
     })

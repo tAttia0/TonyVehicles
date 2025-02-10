@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonButton, IonContent, IonHeader, IonIcon, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
 import { C_CAR_TABS, C_HOME } from 'src/app/shared/app-constats/app-constats';
-import { ERR_VEHICLE_NOT_FOUND } from 'src/app/shared/app-constats/app-message';
+import { ERR_ITEM_NOT_FOUND } from 'src/app/shared/app-constats/app-message';
 import { homeRouteName, idRouteExtName } from 'src/app/shared/app-constats/app-router-name';
 import { VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { AlertService } from 'src/app/shared/services/alert.service';
@@ -50,7 +50,7 @@ export class VehicleDetailsPage implements OnInit {
       this.ExteriorImages = []
       this.InteriorImages = []
       if (!vehicle) {
-        this.alertService.toastError(ERR_VEHICLE_NOT_FOUND)
+        this.alertService.toastError(ERR_ITEM_NOT_FOUND)
         return
       }
       Object.assign(this.vehicle, vehicle);

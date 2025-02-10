@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, output, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonCardTitle } from '@ionic/angular/standalone';
 import { C_DELETE, C_DETAILS, C_EDIT } from 'src/app/shared/app-constats/app-constats';
@@ -26,6 +26,7 @@ export class CardItemComponent implements OnChanges {
 
   @Input({ required: true }) vehicle: VehicleModel = {} as VehicleModel;
   @Input({ required: true }) canWrite = false
+  @Output() deleteClicked = new EventEmitter<void>();
 
   mergedImages: string[] = [];
 
@@ -44,7 +45,7 @@ export class CardItemComponent implements OnChanges {
     this.router.navigate(["/" + detailRouteName, stockNo]);
   }
   onDeleteCLick(stockNo: string) {
-    this.service.deleteItem(stockNo)
+    this.service.deleteItem(stockNo).then(() => this.deleteClicked.emit())
   }
 
   onEditCLick(stockNo: string) {

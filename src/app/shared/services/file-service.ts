@@ -43,7 +43,7 @@ export class FileService {
 
   // Delete a single file
   deleteFile(filePath: string): Promise<void> {
-    const fileRef = this.storage.ref(filePath);
+    const fileRef = this.storage.refFromURL(filePath);
     return lastValueFrom(fileRef.delete());
   }
 
@@ -51,4 +51,17 @@ export class FileService {
     const urlObservables = paths.map(path => this.storage.ref(path).getDownloadURL());
     return forkJoin(urlObservables); // Combines all observables into one
   }
+
+  // async deleteFolder(folderPath: string): Promise<void> {
+  //   const folderRef = this.storage.ref(folderPath);
+  //   const listResult = await lastValueFrom(folderRef.listAll());
+
+  //   // Delete all items (files and folders) under the specified folder
+  //   const deletePromises = listResult.items.map(item => item.delete());
+  //   await Promise.all(deletePromises);
+
+  //   // Finally, delete the folder itself
+  //   // await lastValueFrom(folderRef.delete());
+  // }
+
 }

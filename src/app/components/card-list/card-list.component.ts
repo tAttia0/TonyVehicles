@@ -75,6 +75,10 @@ export class CardListComponent implements OnInit, OnDestroy {
     this.loadPaginatedData(event);
   }
 
+  onDeleteClick() {
+    this.searchValueChanged(this.searchQuery)
+  }
+
   ngOnDestroy() {
     this.subscription.unsubscribe();
   }

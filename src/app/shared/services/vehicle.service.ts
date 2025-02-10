@@ -18,18 +18,17 @@ export class VehicleService extends BaseService<VehicleModel> {
     return super.addUpdateItem(id, item).then(() => this.upSetStateCity(item, "upset"))
   }
 
-  override async deleteItem(id: string): Promise<boolean> {
-    const deleted = await super.deleteItem(id);
-    if (!deleted) return false; // If the item was not deleted, exit the method
+  override async deleteItem(id: string): Promise<VehicleModel | null> {
+    return super.deleteItem(id).then(async (vehicleItem) => {
+      if(!vehicleItem) return null
+      const filesToBeDeleted = [
+        ...(vehicleItem.ExteriorImages),
+        ...(vehicleItem.InteriorImages)
+      ]
 
-    const item = await firstValueFrom(super.getItem(id));
-    return super.deleteItem(id).then(async () => {
-      if (item) {
-        const StoragePath = C_VEHICLE_STORAGE_PATH + id + "/"
-        await this.fileService.deleteFile(StoragePath);
-        this.upSetStateCity(item, 'delete');
-      }
-      return true
+      await this.fileService.deleteFiles(filesToBeDeleted);
+      this.upSetStateCity(vehicleItem, 'delete');
+      return vehicleItem
     });
   }
 
