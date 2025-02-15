@@ -7,7 +7,8 @@ import { detailRouteName, vehicleEditRouteName } from 'src/app/shared/app-consta
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
 import { VehicleService } from 'src/app/shared/services/vehicle.service';
 import { CardItemBoxComponent } from '../card-item-box/card-item-box.component';
-import { ImageSliderComponent } from "../image-slider/image-slider.component";
+import { ImageSliderComponent } from "../../../../components/image-slider/image-slider.component";
+import { DarkModeService } from 'src/app/shared/services/dark-mode-service';
 
 @Component({
   selector: 'app-card-item',
@@ -30,7 +31,7 @@ export class CardItemComponent implements OnChanges {
 
   mergedImages: string[] = [];
 
-  constructor(private router: Router, private service: VehicleService) { }
+  constructor(private router: Router, private service: VehicleService,public darkMode: DarkModeService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['vehicle']) {

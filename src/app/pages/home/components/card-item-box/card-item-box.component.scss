@@ -1,0 +1,13 @@
+.fontColorP1 {
+  color: var(--ion-color-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  .fontColorP1 {
+    color: gold;
+  }
+
+  .fontColorP2 {
+    color: #f2f2f2;
+  }
+}

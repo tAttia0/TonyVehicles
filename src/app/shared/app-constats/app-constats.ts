@@ -20,11 +20,13 @@ export const C_EDIT = "EDIT"
 export const C_DELETE = "DELETE"
 export const C_OK = "OK"
 export const C_CANCEL = "CANCEL"
+export const C_ADD = "ADD"
 
 export const C_SELECT_ALL_STATE = "ALL STATE"
 
 export const C_UPLOAD_PHOTOS = "UPLOAD PHOTOS"
 export const C_SAVE = "SAVE"
+export const C_CLEAR = "Clear"
 export const C_DETAILS = "DETAILS"
 export const C_HOME = "HOME"
 export const C_GOOGLE = "GOOGLE"

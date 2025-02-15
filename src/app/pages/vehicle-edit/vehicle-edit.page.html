@@ -34,6 +34,7 @@
     </div>
 
     <div class="text-end p-3">
+      <ion-button color="light" (click)="onClearClick()">{{Clear}}</ion-button>
       <ion-button color="success" (click)="onSaveClick()">{{Save}}</ion-button>
       <!-- <ion-button (click)="onTempClick()">Temp</ion-button> -->
       <ion-button color="danger" (click)="onDeleteCLick(vehicle.StockNo)">{{C_Delete}}</ion-button>

@@ -3,7 +3,14 @@
     <ion-searchbar [(ngModel)]="selectedFields.searchText" (ionInput)="onFilterChange()"
       placeholder="Search vehicles (e.g., BMW 2015)" debounce="1000">
     </ion-searchbar>
+    @if(isLoggedIn){
+    <ion-button class="font-small" color="primary" fill="solid" size="small" (click)="onAddClick()">
+      <span class="d-none d-sm-block">{{CAdd}}</span>
+      <ion-icon slot="start" [src]="SvgAdd"></ion-icon>
+    </ion-button>
+    }
   </ion-item>
+
   <!-- <ion-item lines="none">
     <ion-select class="fw-bolder" style="font-size: x-small;" [(ngModel)]="selectedFields.State"
       (ionChange)="onFilterChange()">
