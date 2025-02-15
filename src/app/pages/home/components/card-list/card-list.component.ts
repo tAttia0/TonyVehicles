@@ -84,16 +84,16 @@ export class CardListComponent implements OnInit, OnDestroy {
   }
 
   removeUnwantedCar() {
-    const carsList = ["263507", "046308", "U20874", "105077", "839564", "055214", "444512", "258319", "U69886", "A62235", "234420", "584305", "346972", "147249", "529716", "73996", "002027", "523845", "575771", "A05444", "547283", "394827", "100433", "806813", "026675"]
+    const carsList = ["334383", "896139", "046308", "556000", "504412", "U69886", "234420", "055214", "223050", "H534812", "323394", "346972", "584305", "531575", "529716", "751278", "708878", "103182", "73996", "098626", "523845", "398391", "520299", "575771", "394827", "362871", "547283", "806813", "100433", "026675"]
     let count = 0
     this.service.getAll().subscribe(cars => {
       cars.forEach(car => {
         const f = carsList.find((a) => a.toLowerCase() == car.StockNo.toLowerCase())
-        if (f) {
-          // this.service.deleteItem(car.StockNo)
+        if (!f) {
+          this.service.deleteItem(car.StockNo)
           console.log(car.StockNo)
         }
-        if (f) count = count + 1
+        if (!f) count = count + 1
       })
       console.log(count)
     })

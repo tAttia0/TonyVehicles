@@ -5,7 +5,7 @@
     <div class="m-0" style="font-size: xx-small;font-weight: bold;">{{vehicle.Status}}</div>
   </div>
 
-  <ion-card-title color="primary" style="font-size: medium;font-weight: bold;">
+  <ion-card-title [color]="darkMode.darkMode ? 'dark' : 'primary'" style="font-weight: bold;">
     {{vehicle.Year +" " + vehicle.Brand + " " + vehicle.Model}}
   </ion-card-title>
   <app-image-slider [imageFiles]="mergedImages"></app-image-slider>

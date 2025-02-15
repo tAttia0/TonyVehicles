@@ -14,3 +14,8 @@ export const SVG_INTERIOR = ASSETS_PATH + "interior.svg"
 export const SVG_OFFICIAL_TRAILER = ASSETS_PATH + "official-trailer.svg"
 export const SVG_SAFETY = ASSETS_PATH + "safety.svg"
 export const SVG_CLOUD_UPLOAD = ASSETS_PATH + "cloud-upload.svg"
+
+export const SVG_ADD = ASSETS_PATH + "add.svg"
+export const SVG_DELETE = ASSETS_PATH + "delete.svg"
+export const SVG_EDIt = ASSETS_PATH + "EDIT.svg"
+export const SVG_DETAILS = ASSETS_PATH + "details.svg"

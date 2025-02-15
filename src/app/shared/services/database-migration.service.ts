@@ -146,7 +146,8 @@ export class DatabaseMigrationService {
                 SafetyRate: "",
                 SafetyTestVideo: "",
                 SearchIndex: "",
-                timeStamp: formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US'),
+                // timeStamp: formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US'),
+                timeStamp: formatDate(Date(), 'yyyyMMddHHmm', 'en-US'),
             }
             tempVehicle = { ...tempVehicle, SearchIndex: this.generateSearchIndex(tempVehicle) }
             console.log(tempVehicle)

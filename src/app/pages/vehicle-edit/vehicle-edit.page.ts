@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonButton, IonContent, IonHeader, IonIcon, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular/standalone';
 import { C_VEHICLE_EXTERIOR_STORAGE_PATH, C_VEHICLE_INTERIOR_STORAGE_PATH, C_VEHICLE_STORAGE_PATH } from 'src/app/shared/app-config';
-import { C_CAR_TABS, C_DELETE, C_HOME, C_SAVE } from 'src/app/shared/app-constats/app-constats';
+import { C_CAR_TABS, C_CLEAR, C_DELETE, C_HOME, C_SAVE } from 'src/app/shared/app-constats/app-constats';
 import { ERR_INVALID_FIELDS, ERR_INVALID_VIN, ERR_INVALID_YEAR_1, ERR_INVALID_YEAR_2, ERR_UPLOAD_EXTERIOR, ERR_UPLOAD_INTERIOR } from 'src/app/shared/app-constats/app-message';
 import { homeRouteName, idRouteExtName, vehicleEditRouteName } from 'src/app/shared/app-constats/app-router-name';
 import { E_VEHICLE_FIELDS, VehicleModel } from 'src/app/shared/db-models/Vehicle-model';
@@ -26,8 +26,10 @@ import { VehicleFiledsComponent } from './components/vehicle-fileds/vehicle-file
     IonHeader, CommonModule, ToolbarComponent, VehicleFiledsComponent, ImageSliderComponent, UploadImageComponent]
 })
 export class VehicleEditPage implements OnInit {
+
   CarTabs = [...C_CAR_TABS.slice(0, C_CAR_TABS.length - 2)]
   Save = C_SAVE
+  Clear = C_CLEAR
   Home = C_HOME
   C_Delete = C_DELETE
 
@@ -65,7 +67,7 @@ export class VehicleEditPage implements OnInit {
     Object.keys(E_VEHICLE_FIELDS).forEach((element) => {
       const value = this.vehicle[element as keyof VehicleModel];
 
-      if (!(element == "OfficialTrailer" || element == "SafetyTestVideo" || element == "SafetyRate"))
+      if (!(element == "OfficialTrailer" || element == "SafetyTestVideo" || element == "SafetyRate" || element == "timeStamp"))
         if (value === undefined || value === null || value.toString().trim() === "") {
           invalidFields.push(element);
         }
@@ -119,7 +121,7 @@ export class VehicleEditPage implements OnInit {
       if (this.isFileArray(this.InteriorImages))
         interiorDownloadURLs = await this.fileService.uploadFiles(StoragePath + C_VEHICLE_INTERIOR_STORAGE_PATH, this.InteriorImages as File[]);
 
-      this.vehicle.timeStamp = formatDate(Date(), 'dd-MMM-yyyy hh:mm a', 'en-US')
+      this.vehicle.timeStamp = formatDate(Date(), 'yyyyMMddHHmm', 'en-US')
       // Add record with the array of image URLs
       await this.service.addUpdateItem(this.vehicle.StockNo, {
         ...this.vehicle,
@@ -132,6 +134,10 @@ export class VehicleEditPage implements OnInit {
       await this.fileService.deleteFiles(exteriorDownloadURLs);
       await this.fileService.deleteFiles(interiorDownloadURLs);
     }
+  }
+
+  onClearClick() {
+    this.router.navigate(["/" + vehicleEditRouteName]);
   }
 
   isFileArray(ImageFiles: any): boolean {

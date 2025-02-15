@@ -1,1 +1,9 @@
+.fontColor {
+    color: var(--ion-color-primary);
+}
 
+@media (prefers-color-scheme: dark) {
+    .fontColor {
+        color: #f2f2f2;
+    }
+}
