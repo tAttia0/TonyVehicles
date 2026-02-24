@@ -55,6 +55,6 @@ I am a Full Stack Developer specializing in Frontend Startup solutions. I bridge
 || Desktop View | Tablet View | Mobile View |
 | :--- | :--- | :--- | :--- |
 |Main Inventory | ![Desktop](screenshots/screen_1_desktop.jpg) | ![Tablet](screenshots/screen_1_mobile.jpg) | ![Mobile](screenshots/screen_1_tablet.jpg) |
-|Vehicle Details (SPICS TAB) | ![Desktop](screenshots/screen_2_tab_1_desktop.jpg) | ![Tablet](screenshots/screen_2_tab_1_Tablet.jpg) | ![Mobile](screenshots/screen_2_tab_1_Mobile.jpg) |
-|Vehicle Details (EXTERIOR TAB) | ![Desktop](screenshots/screen_2_tab_2_desktop.jpg) | ![Tablet](screenshots/screen_2_tab_2_Tablet.jpg) | ![Mobile](screenshots/screen_2_tab_2_Mobile.jpg) |
-|Vehicle Details (INTERIOR TAB) | ![Desktop](screenshots/screen_2_tab_3_desktop.jpg) | ![Tablet](screenshots/screen_2_tab_3_Tablet.jpg) | ![Mobile](screenshots/screen_2_tab_3_Mobile.jpg) |
+|Vehicle Details (SPICS TAB) | ![Desktop](screenshots/screen_2_tab_1_desktop.jpg) | ![Tablet](screenshots/screen_2_tab_1_tablet.jpg) | ![Mobile](screenshots/screen_2_tab_1_mobile.jpg) |
+|Vehicle Details (EXTERIOR TAB) | ![Desktop](screenshots/screen_2_tab_2_desktop.jpg) | ![Tablet](screenshots/screen_2_tab_2_tablet.jpg) | ![Mobile](screenshots/screen_2_tab_2_mobile.jpg) |
+|Vehicle Details (INTERIOR TAB) | ![Desktop](screenshots/screen_2_tab_3_desktop.jpg) | ![Tablet](screenshots/screen_2_tab_3_tablet.jpg) | ![Mobile](screenshots/screen_2_tab_3_mobile.jpg) |
